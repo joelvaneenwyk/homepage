@@ -6,18 +6,9 @@
     {{- end -}}
     {{- if $avatar -}}
         <div class="home-avatar">
-            {{- $menus := $.Site.Menus.main | default slice -}}
-            {{- with index $menus 0 -}}
-                {{- $url := .URL | relLangURL -}}
-                {{- with .Page -}}
-                    {{- $url = .RelPermalink -}}
-                {{- end -}}
-                <a href="{{ $url }}"{{ with .Title | default .Name }} title="{{ . }}"{{ end }}{{ if (urls.Parse $url).Host }} rel="noopener noreffer" target="_blank"{{ end }}>
-                    {{- dict "Src" $avatar | partial "plugin/image_instant.html" -}}
-                </a>
-            {{- else -}}
-                {{- dict "Src" $avatar | partial "plugin/image_instant.html" -}}
-            {{- end -}}
+            <a href="{{ "about/" | relURL }}">
+                <img src="{{ $avatar | relURL }}" alt="About {{ .Site.Title }}" width="96" height="96">
+            </a>
         </div>
     {{- end -}}
 
@@ -28,15 +19,15 @@
     {{- end -}}
 
     {{- with $profile.subtitle -}}
-        <h2 class="home-subtitle">
+        <div class="home-subtitle">
             {{- if $profile.typeit -}}
                 {{- $id := dict "Content" . "Scratch" $.Scratch | partial "function/id.html" -}}
                 <div id="{{ $id }}" class="typeit"></div>
                 {{- dict $id (slice $id) | dict "typeitMap" | merge ($.Scratch.Get "this") | $.Scratch.Set "this" -}}
             {{- else -}}
-                {{- . -}}
+                {{- . | safeHTML -}}
             {{- end -}}
-        </h2>
+        </div>
     {{- end -}}
 
     {{- if $profile.social -}}
@@ -70,6 +61,9 @@
                         {{- end -}}
                         {{- with $value.icon -}}
                             {{- $social = dict "Icon" . | merge $social -}}
+                        {{- end -}}
+                        {{- with $value.rel -}}
+                            {{- $social = dict "Rel" . | merge $social -}}
                         {{- end -}}
                     {{- else if ne $value true -}}
                         {{- $social = dict "Id" $value | merge $social -}}

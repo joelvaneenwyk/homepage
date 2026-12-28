@@ -8,225 +8,84 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  issues: write
-  pull-requests: write
-  checks: write
-  deployments: write
-  pages: write
-  id-token: write
+  contents: read
 
-# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
-# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+# PRs and manual runs only validate artifacts. Never let them displace a release.
 concurrency:
-  group: 'pages'
-  cancel-in-progress: false
-
-# Default to bash
-defaults:
-  run:
-    shell: bash
+  group: homepage-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22]
-        platform:
-          - ubuntu-latest
-          # - macos-latest
-          # - windows-latest
-
-    runs-on: ${{ matrix.platform }}
     name: Build
-
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Fetch Hugo themes
-          submodules: recursive
-          # Fetch all history for .GitInfo and .Lastmod
-          fetch-depth: 0
-
-      - name: Use Node.js ${{ matrix.node }}
-        uses: actions/setup-node@v4
-        with:
-          node-version: ${{ matrix.node }}
-
-      # Environment setup script designed primarily for running GitHub actions locally
-      # with 'act' since environments are sometimes missing 'npm' or 'node' whereas
-      # you can assume they exist when running from GitHub actions.
-      - run: ${{ github.workspace }}/.github/scripts/act-setup.sh
-
-      - name: Install Packages
-        run: |
-          yarn install
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: latest
-          extended: true
-
-      - name: Build Hugo Site
-        run: hugo --buildDrafts --buildExpired --buildFuture --cleanDestinationDir --verbose
-
-      - name: Build Source
-        run: |
-          yarn build
-
-      - uses: actions/upload-artifact@v4
-        name: Upload Site Artifact
-        with:
-          name: website-${{ matrix.platform }}-${{ matrix.node }}
-          path: ./dist/www/
-
-  build_and_deploy_job:
-    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.action != 'closed')
-    needs: build
     runs-on: ubuntu-latest
-    name: 'Deploy // Azure'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Fetch Hugo themes (true OR recursive)
-          submodules: recursive
-          # Fetch all history for .GitInfo and .Lastmod
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-      - run: sudo npm install -g corepack
-
-      - run: corepack enable
-      - run: sudo git config --system --add safe.directory /github/workspace
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.145.0'
           extended: true
 
-      - name: Install Packages
+      # Keep the production URL in hugo.toml. Check it independently here.
+      - name: Build and verify the custom domain
         run: |
-          yarn install
+          hugo --cleanDestinationDir --destination dist/www
+          python3 scripts/check-site.py dist/www https://joelvaneenwyk.com/
 
-      - name: Build Hugo Site
-        run: hugo --buildDrafts --buildExpired --buildFuture --cleanDestinationDir --verbose
-
-      - name: Build Source
-        run: |
-          yarn build
-
-      - name: Deploy Static Web App
-        id: builddeploy
-        uses: joelvaneenwyk/static-web-apps-deploy@develop
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          azure_static_web_apps_api_token: '${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_BUSH_057D1041E }}'
-          repo_token: '${{ secrets.GITHUB_TOKEN }}'
-          action: 'upload'
-          app_location: './'
-          api_location: ''
-          output_location: 'dist/www'
+          name: website
+          path: dist/www/
+          if-no-files-found: error
 
-  build_pages:
-    name: Build Pages
-    needs: build
-    runs-on: ubuntu-latest
-    env:
-      HUGO_VERSION: 0.129.0
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          # Fetch Hugo themes (true OR recursive)
-          submodules: recursive
-          # Fetch all history for .GitInfo and .Lastmod
-          fetch-depth: 0
-
-      - name: Use Node.js
-        uses: actions/setup-node@v4
-      - run: sudo npm install -g corepack
-
-      - run: corepack enable
-      - run: sudo git config --system --add safe.directory /github/workspace
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: 'latest'
-          extended: true
-
-      - name: Install Dart Sass
-        run: sudo snap install dart-sass
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Setup Pages
-        id: pages
-        uses: actions/configure-pages@v5
-
-      - name: Install Node.js dependencies
-        run: yarn install
-
-      - name: Build with Hugo
+      - name: Build and verify the GitHub Pages mirror
         env:
-          # For maximum backward compatibility with Hugo modules
-          HUGO_ENVIRONMENT: production
-          HUGO_ENV: production
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: |
-          hugo \
-            --minify \
-            --baseURL "${{ steps.pages.outputs.base_url }}/"
+          hugo --cleanDestinationDir --destination dist/pages --baseURL "$PAGES_URL"
+          python3 scripts/check-site.py dist/pages "$PAGES_URL"
 
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
         with:
-          path: ./dist/www
+          path: dist/pages/
 
-      - uses: actions/upload-artifact@v4
+  deploy_azure:
+    name: Deploy Azure
+    if: github.event_name == 'push'
+    needs: build
+    permissions: {}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: deployment
-          path: ./dist/www
+          name: website
+          path: dist/www
+
+      # Publish the verified bytes. Another build could invalidate Hugo's SRI.
+      - uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_BUSH_057D1041E }}
+          action: upload
+          app_location: dist/www
+          output_location: ''
+          skip_app_build: true
 
   deploy_pages:
-    needs: build_pages
     name: Deploy Pages
-
-    # Grant GITHUB_TOKEN the permissions required to make a Pages deployment
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    needs: build
+    runs-on: ubuntu-latest
     permissions:
-      # to deploy to Pages
       pages: write
-      # to verify the deployment originates from an appropriate source
       id-token: write
-
-    # Deploy to the github-pages environment
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    # Specify runner + deployment step
-    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4 # or specific "vX.X.X" version tag for this action
-
-  close_pull_request_job:
-    if: github.event_name == 'pull_request' && github.event.action == 'closed'
-    runs-on: ubuntu-latest
-    needs: build
-    name: Close Pull Request Job
-    steps:
-      - name: Close Pull Request
-        id: closepullrequest
-        uses: joelvaneenwyk/static-web-apps-deploy@develop
-        with:
-          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_BUSH_057D1041E }}
-          repo_token: ${{ secrets.GITHUB_TOKEN }} # Used for Github integrations (i.e. PR comments)
-          action: 'close'
-          app_location: './' # App source code path
-          api_location: '' # Api source code path - optional
-          output_location: './dist/www/' # Built app content directory - optional
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

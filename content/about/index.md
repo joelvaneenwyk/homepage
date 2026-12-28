@@ -1,38 +1,37 @@
 +++
 title = "About"
+description = "Joel Van Eenwyk’s engineering and product work at Microsoft, Havok and Buzz Monkey Software."
+comment = false
 +++
 
-{{< figure class="avatar" src="/images/avatar.jpg" title="Picture of Joel Van Eenwyk" >}}
+{{< photo src="images/avatar.jpg" linked=false caption="Joel Van Eenwyk" width="300" >}}
 
-⚠ 🚧 This is a work in progress.
+I’m a software engineer in Portland, Oregon. I’ve ported games to consoles, built tools for artists and helped game studios integrate Havok Physics. At Microsoft, I moved from field engineering into program management.
 
-You have landed on my page it seems. My interests are all over the place but you will see some commonality in my love for low-level coding, graphics, emulation, and DevOps type work. Finding clean, reproducible, processes that make it easier for groups of people to iterate on code and innovate gets me pretty excited.
-
-Currently working on cross-platform provisioning scripts built with Docker, Ansible, and many other tried and true tools.
+I like turning hard-to-reproduce bugs into small, repeatable tests. In [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/), I compared 20 ways to launch a Windows app across two versions of uv to find out when a console window appears.
 
 ### Résumé
 
 * 15+ years in software engineering
 * 6+ years in leadership roles
 * Expertise in video game middleware product development
-* Programming languages: C/C++, C#, Python
+* Programming languages: C/C++, C#, Python, Rust
 * Cross-platform front-end development including: wxWidgets, Tcl/Tk
-* Digital content creation: Maya, 3dsmax, Houdini
+* Digital content creation: Maya, 3ds Max, Houdini
 * Engineering tools: Visual Studio, Perforce, Git
 
 #### Experience
 
-* Oct 2015 - Present: Microsoft, Principal Field Application Engineer
-  * Responsible for scoping out future partnerships and analyzing industry trends to ensure we invest our resources appropriately to avoid reactive development practices.
-  * Manage team in Europe, Japan, and North America.
-  * Gather feedback from clients worldwide to drive roadmap for Havok products.
+* Dec 2023 - Dec 2024: Microsoft, Principal Program Manager, Microsoft Mesh
+* Oct 2015 - Dec 2023: Microsoft, Principal Field Application Engineer
+  * Managed a team across Europe, Japan and North America.
+  * Used feedback from game studios to guide Havok’s product roadmap and evaluate potential partnerships.
 * Nov 2011 - Oct 2015: Havok, Field Application Engineer
-  * Manage China, Korea, Europe, Japan, and North American team.
-  * Visit clients, presented at conferences, and use feedback to drive product roadmap.
-  * Create and maintain tools to manage evaluations e.g. email generation, benchmarking
+  * Managed a team across China, Korea, Europe, Japan and North America.
+  * Worked with studios, presented at conferences and built tools for benchmarking and product evaluations.
 * Aug 2007 - Nov 2011: Buzz Monkey, Software Engineer
-  * Improve tool pipelines in 3dsmax and Maya.
-  * Port games to platforms including PS3, PS2, and Wii with focus on graphics and platform optimization.
+  * Improved workflows for artists in 3ds Max and Maya.
+  * Ported games to PS2, PS3 and Wii, focusing on graphics and performance.
 * Aug 2006 - Dec 2006: TA at University of Kansas
 * 2003 - 2004: 3D Buzz, Software engineer and educator
 

@@ -13,6 +13,8 @@ enableEmoji = true
 defaultContentLanguage = "en"
 enableRobotsTXT = true
 enableGitInfo = true
+canonifyURLs = false
+relativeURLs = false
 
 # Enable KaTeX (https://katex.org/) globally
 math = true
@@ -85,7 +87,7 @@ languageName = "English"
 # whether to include Chinese/Japanese/Korean
 hasCJKLanguage = false
 # default amount of posts in each pages
-paginate = 12
+pagination.pagerSize = 12
 # copyright description used only for seo schema
 copyright = "This work is licensed under an MIT License."
 
@@ -220,7 +222,7 @@ disclaimer = ""
 [languages.en.params.home.posts]
 enable = true
 # special amount of posts in each home posts page
-paginate = 6
+pagination.pagerSize = 6
 
 # Social config in home page
 [languages.en.params.social]
@@ -233,7 +235,7 @@ MobyGames = "developer/sheet/view/developerId,231132"
 RSS = true
 
 [params]
-author = "Joel Van Eenwyk"
+author = { name = "Joel Van Eenwyk" }
 description = "A simple monospaced resume theme for Hugo."
 staticDir = 'static'
 favicon = "images/favicon.ico"                             # path to a .ico to use as favicon
@@ -248,7 +250,7 @@ fingerprint = "sha512"
 # date format
 dateFormat = "2006-01-02"
 # website images for Open Graph and Twitter Cards
-images = ["/logo.png"]
+images = ["images/logo.png"]
 
 # Header config
 [params.header]
@@ -262,9 +264,9 @@ mobileMode = "auto"
 # URL of the LOGO
 logo = "images/jve_stamp_bright_red.png"
 # title name
-name = "  Joel Van Eenwyk"
+name = "Joel Van Eenwyk"
 # you can add extra information before the name (HTML format is supported), such as icons
-pre = "" # "<i class='fas fa-laptop-code'></i>"
+pre = "&nbsp;"
 # you can add extra information after the name (HTML format is supported), such as icons
 post = ""
 # whether to use typeit animation for title name
@@ -289,7 +291,7 @@ license = '<a rel="license external nofollow noopener noreffer" href="https://op
 # Section (all posts) page config
 [params.section]
 # special amount of posts in each section page
-paginate = 10
+pagination.pagerSize = 10
 # date format (month and day)
 dateFormat = "01-02"
 # amount of RSS pages
@@ -298,7 +300,7 @@ rss = 10
 # List (category or tag) page config
 [params.list]
 # special amount of posts in each list page
-paginate = 20
+pagination.pagerSize = 20
 # date format (month and day)
 dateFormat = "01-02"
 # amount of RSS pages
@@ -468,7 +470,7 @@ data = "jsdelivr.yml"
 # Compatibility config
 [params.compatibility]
 # whether to use Polyfill.io to be compatible with older browsers
-polyfill = true
+polyfill = false
 # whether to use object-fit-images to be compatible with older browsers
 objectFit = false
 

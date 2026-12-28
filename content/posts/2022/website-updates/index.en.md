@@ -1,6 +1,7 @@
 ---
 title: "Website Updates and Cleanup"
 date: 2022-11-10T15:58:26+08:00
+summary: "Moving to a static site simplified hosting. I still had to update the build tools and replace deprecated GitHub Actions."
 description: "Updating website and repositories"
 tags: ["News", "Programming", "Web"]
 categories: ["News"]

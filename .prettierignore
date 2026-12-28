@@ -1,5 +1,4 @@
-dist/dev/
-dist/server/
+dist/
 
 asserts/
 content/
