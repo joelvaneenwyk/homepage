@@ -1915,7 +1915,7 @@ __metadata:
     babelify: "npm:^10.0.0"
     browserify: "npm:^17.0.1"
     concurrently: "npm:^9.1.2"
-    core-js: "npm:^3.40.0"
+    core-js: "npm:^3.52.0"
     esbuild: "npm:^0.25.4"
     esbuild-plugin-tsc: "npm:^0.4.0"
     eslint: "npm:^9.20.1"
@@ -4921,10 +4921,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"core-js@npm:^3.40.0":
-  version: 3.40.0
-  resolution: "core-js@npm:3.40.0"
-  checksum: 10c0/db7946ada881e845d8b157061945b1187618fa45cf162f392a151e8a497962aed2da688c982eaa1d444c864be97a70f8be4d73385294b515d224dd164d19f1d4
+"core-js@npm:^3.52.0":
+  version: 3.52.0
+  resolution: "core-js@npm:3.52.0"
+  checksum: 10c0/d430a98fac4f794daab7dd9be4cc6b499d6ac2ede1db28b6097276a0c1e1f651e73012b88237406da546719eb665850ebc65d4dfbaf646b5c7a0842a44157e87
   languageName: node
   linkType: hard
 
