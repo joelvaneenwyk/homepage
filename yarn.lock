@@ -1379,6 +1379,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fortawesome/fontawesome-free@npm:7.3.1":
+  version: 7.3.1
+  resolution: "@fortawesome/fontawesome-free@npm:7.3.1"
+  checksum: 10c0/85b70ea64e69b9635ff0b949871acaaf0e6c6fd41860b8a78a5067123a42dd71144f7f7feea7aee013a485166ee8bf8ee3aafb15146dc0f55512d07015adddee
+  languageName: node
+  linkType: hard
+
 "@humanfs/core@npm:^0.19.2":
   version: 0.19.2
   resolution: "@humanfs/core@npm:0.19.2"
@@ -2023,6 +2030,22 @@ __metadata:
   languageName: node
   linkType: hard
 
+"animate.css@npm:4.1.1":
+  version: 4.1.1
+  resolution: "animate.css@npm:4.1.1"
+  checksum: 10c0/28fcf5a5f502e4c12186846d22aa1cd63b835955160a97116930c78bff8a89135aa5c57f94010252a29456ada7cfc8ed8791cac02521ec6402befaf883937159
+  languageName: node
+  linkType: hard
+
+"autocomplete.js@npm:0.38.1":
+  version: 0.38.1
+  resolution: "autocomplete.js@npm:0.38.1"
+  dependencies:
+    immediate: "npm:^3.2.3"
+  checksum: 10c0/20717091d92f61e92cba3a64d9b277709b5a799a9fdffb02b0365b86f0cbb1216ad27d74bfed282270e13753365a7b47f0a86ecbc1e6bb8ef92e42db7cbb9ae8
+  languageName: node
+  linkType: hard
+
 "babel-plugin-macros@npm:^2.6.1":
   version: 2.8.0
   resolution: "babel-plugin-macros@npm:2.8.0"
@@ -2130,7 +2153,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^15.1.0":
+"clipboard@npm:2.0.11":
+  version: 2.0.11
+  resolution: "clipboard@npm:2.0.11"
+  dependencies:
+    good-listener: "npm:^1.2.2"
+    select: "npm:^1.1.2"
+    tiny-emitter: "npm:^2.0.0"
+  checksum: 10c0/23bdf16b875bd2dd101eeefae3c25a2fbd990b613fad3d227ca6719d1b81a3c6f69701b494393fdecd07d98380024f82d045f464124dbbafbcf0557f2921978f
+  languageName: node
+  linkType: hard
+
+"commander@npm:^15.0.0, commander@npm:^15.1.0":
   version: 15.1.0
   resolution: "commander@npm:15.1.0"
   checksum: 10c0/dd1013291d3e8779c726313616fa23174abc962182d0894ac73017c55d8b1ffe4a72401d91a1173974050536576896dc5279db07d37f929dbad469a16a12c54e
@@ -2191,6 +2225,13 @@ __metadata:
   version: 0.1.4
   resolution: "deep-is@npm:0.1.4"
   checksum: 10c0/7f0ee496e0dff14a573dc6127f14c95061b448b87b995fc96c017ce0a1e66af1675e73f1d6064407975bc4ea6ab679497a29fff7b5b9c4e99cb10797c1ad0b4c
+  languageName: node
+  linkType: hard
+
+"delegate@npm:^3.1.2":
+  version: 3.2.0
+  resolution: "delegate@npm:3.2.0"
+  checksum: 10c0/f8512633514f375b8675018088fdd679d92b84246ad6ba1de9fbc4ea7630f7fb0ff8772ac86c37a68233885f58c6b8b70676d7366f38cb2dcbf7baa474e2362d
   languageName: node
   linkType: hard
 
@@ -2668,6 +2709,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"good-listener@npm:^1.2.2":
+  version: 1.2.2
+  resolution: "good-listener@npm:1.2.2"
+  dependencies:
+    delegate: "npm:^3.1.2"
+  checksum: 10c0/5c532f2e223f1f3a12504077d6d960986979a7923fb428a26bde012b88ac57ffba1b28507f95bd16a73c1ae805fdb38d26d9442d538dd559fad159a7f58243fe
+  languageName: node
+  linkType: hard
+
 "graceful-fs@npm:^4.2.6":
   version: 4.2.12
   resolution: "graceful-fs@npm:4.2.12"
@@ -2749,6 +2799,13 @@ __metadata:
   version: 7.0.18
   resolution: "ignore@npm:7.0.18"
   checksum: 10c0/7aaf2c46f9cc1f5324025e649dddb523c831ed7b0d24c7559b46e6c44cd950b411d362d443cdc6834987bb0a6574ef44c4bee23b587d55b698cbc69ea37dcfb7
+  languageName: node
+  linkType: hard
+
+"immediate@npm:^3.2.3":
+  version: 3.3.0
+  resolution: "immediate@npm:3.3.0"
+  checksum: 10c0/40eab095d5944ad79af054700beee97000271fde8743720932d8eb41ccbf2cb8c855ff95b128cf9a7fec523a4f11ee2e392b9f2fa6456b055b1160f1b4ad3e3b
   languageName: node
   linkType: hard
 
@@ -2889,12 +2946,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"katex@npm:0.19.4":
+  version: 0.19.4
+  resolution: "katex@npm:0.19.4"
+  dependencies:
+    commander: "npm:^15.0.0"
+  bin:
+    katex: cli.js
+  checksum: 10c0/f6c63874ad7063725347999b2a67cb6a982c3cbb6b6d4a9c929aaea133c299a935ffeb534927fce030cc5eb01ccfaf15f3a6e6818897b0014e42f927d29856ee
+  languageName: node
+  linkType: hard
+
 "keyv@npm:^5.6.0":
   version: 5.6.0
   resolution: "keyv@npm:5.6.0"
   dependencies:
     "@keyv/serialize": "npm:^1.1.1"
   checksum: 10c0/c3ea795b6e03593ca57c8f70928a69bad14c13389a7fb75649a115ff55615244b04d8902798d841c17f0bb4a8a8866c97133b543b93f151b440170bba09176db
+  languageName: node
+  linkType: hard
+
+"lazysizes@npm:5.3.2":
+  version: 5.3.2
+  resolution: "lazysizes@npm:5.3.2"
+  checksum: 10c0/0eef8ada558fa88f80ebe3b75e28346e2757f56d2e9451faa16250486bdcc3cce12b41d1689793ab519c7ac4f0555dca9f71727268276f0f654e04fc379174e0
   languageName: node
   linkType: hard
 
@@ -2905,6 +2980,13 @@ __metadata:
     prelude-ls: "npm:^1.2.1"
     type-check: "npm:~0.4.0"
   checksum: 10c0/effb03cad7c89dfa5bd4f6989364bfc79994c2042ec5966cb9b95990e2edee5cd8969ddf42616a0373ac49fac1403437deaf6e9050fbbaa3546093a59b9ac94e
+  languageName: node
+  linkType: hard
+
+"lightgallery@npm:3.0.0":
+  version: 3.0.0
+  resolution: "lightgallery@npm:3.0.0"
+  checksum: 10c0/cc5b016944450a0b297bf4bcf4fc5f689db4341c1c83ad86f4dc54ff7ba52d8dadece0d54b03dd4f1802b3ffa89928b35b20ae2e3ab8c59ecae0b2d92e2b283e
   languageName: node
   linkType: hard
 
@@ -2931,12 +3013,28 @@ __metadata:
     "@babel/cli": "npm:8.1.8"
     "@babel/core": "npm:8.1.9"
     "@babel/preset-env": "npm:8.1.5"
+    "@fortawesome/fontawesome-free": "npm:7.3.1"
+    animate.css: "npm:4.1.1"
+    autocomplete.js: "npm:0.38.1"
+    clipboard: "npm:2.0.11"
     core-js: "npm:3.52.0"
     esbuild: "npm:0.28.2"
+    katex: "npm:0.19.4"
+    lazysizes: "npm:5.3.2"
+    lightgallery: "npm:3.0.0"
+    lunr: "npm:2.3.9"
     segmentit: "npm:2.0.3"
+    sharer.js: "npm:0.5.4"
     typeit: "npm:8.8.7"
   languageName: unknown
   linkType: soft
+
+"lunr@npm:2.3.9":
+  version: 2.3.9
+  resolution: "lunr@npm:2.3.9"
+  checksum: 10c0/77d7dbb4fbd602aac161e2b50887d8eda28c0fa3b799159cee380fbb311f1e614219126ecbbd2c3a9c685f1720a8109b3c1ca85cc893c39b6c9cc6a62a1d8a8b
+  languageName: node
+  linkType: hard
 
 "mime-db@npm:^1.54.0":
   version: 1.54.0
@@ -3390,6 +3488,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"select@npm:^1.1.2":
+  version: 1.1.2
+  resolution: "select@npm:1.1.2"
+  checksum: 10c0/5dbd871c03a52aa70ce29ab46e9115d26cb34404717e7e705e678b3b4d535bacfa0a4c4c2d32262acec7b6fdfb6827e8980ea4ef969a8681f8a0b752331a0a02
+  languageName: node
+  linkType: hard
+
 "semver@npm:^7.3.5, semver@npm:^7.7.3, semver@npm:^7.8.5":
   version: 7.8.6
   resolution: "semver@npm:7.8.6"
@@ -3441,6 +3546,13 @@ __metadata:
   version: 0.7.0
   resolution: "sh-syntax@npm:0.7.0"
   checksum: 10c0/04eb1589e59d0d0313d1ca09718e0ae675f4ac74eb915377ff1c44dbdc7814d3917c5d981bff4e26fd0b313c358fd8de38e8838a8bd96f4608284de99c412319
+  languageName: node
+  linkType: hard
+
+"sharer.js@npm:0.5.4":
+  version: 0.5.4
+  resolution: "sharer.js@npm:0.5.4"
+  checksum: 10c0/d7c18e5b6272a71d6528ab3ea7b88fe72915f73b58c181ed8efc685256eae1f907dff4e8d3e2405cf876a8b4fe087265a4242d02b41aa85a7ccbcf25ba0b6cd8
   languageName: node
   linkType: hard
 
@@ -3516,6 +3628,13 @@ __metadata:
   version: 8.2.2
   resolution: "tar@npm:8.2.2"
   checksum: 10c0/9a1e16ef4807cdb84dba9629dd55a23fa96fb1031cc2f6a51df464b58fe70a330c5d7cf9dd52fdd64948a2c996ca1dd7f4373247906637462b1e70f6572a29ba
+  languageName: node
+  linkType: hard
+
+"tiny-emitter@npm:^2.0.0":
+  version: 2.1.0
+  resolution: "tiny-emitter@npm:2.1.0"
+  checksum: 10c0/459c0bd6e636e80909898220eb390e1cba2b15c430b7b06cec6ac29d87acd29ef618b9b32532283af749f5d37af3534d0e3bde29fdf6bcefbf122784333c953d
   languageName: node
   linkType: hard
 

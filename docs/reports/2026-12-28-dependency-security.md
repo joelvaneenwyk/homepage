@@ -32,11 +32,30 @@ Hugo Extended 0.173.2 uses Dart Sass for the theme. CI verifies the Sass archive
 checksum before extracting it. The language settings and taxonomy templates now
 use the current Hugo conventions.
 
+## Browser assets
+
+The first clean workspace audit missed a vendored copy of KaTeX 0.16.0.
+Checking the scripts and styles referenced by the generated HTML against npm
+found six advisories for that version. The theme now ships KaTeX 0.19.4,
+Font Awesome Free 7.3.1, lightGallery 3.0.0 and Sharer.js 0.5.4.
+
+The nine browser packages used by the generated pages now have direct pins in
+the theme workspace. CI compares the checked-in assets with those packages and
+rebuilds the optional TypeIt bundle. This keeps standalone Hugo builds usable.
+After updating a pin, run `corepack yarn workspace loveit-src sync-assets` and
+review the resulting diff, including license and font changes.
+
+This check covers the active local browser packages. Review dormant theme
+integrations before enabling them. Externally hosted scripts such as the
+comments widget are outside this lockfile.
+
 ## Verification
 
 - An immutable install, a recursive Yarn audit of every workspace, ESLint,
   TypeScript checks and the compiled server smoke test passed locally. The audit
   reported no advisories.
+- A local headless Chrome test rendered math and icons, returned a matching
+  search result and opened a sample lightGallery image without script errors.
 - Both URL configurations passed the site checker. The production sitemap
   retained the same 71 URLs as the preceding release.
 - The deploy workflow now requires the dependency checks and both site builds.

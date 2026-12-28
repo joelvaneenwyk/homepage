@@ -36,6 +36,9 @@ jobs:
         run: |
           corepack yarn install --immutable --mode=skip-build
           corepack yarn npm audit --all --recursive
+          corepack yarn workspace loveit-src check-assets
+          corepack yarn workspace loveit-src build-typeit
+          git diff --exit-code -- themes/base/assets/lib/typeit/index.umd.js
           corepack yarn lint
           corepack yarn test
 

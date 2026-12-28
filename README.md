@@ -46,6 +46,7 @@ to run the Yarn version pinned in `package.json`. Run these checks from the root
 ```sh
 corepack yarn install --immutable --mode=skip-build
 corepack yarn npm audit --all --recursive
+corepack yarn workspace loveit-src check-assets
 corepack yarn lint
 corepack yarn test
 ```
