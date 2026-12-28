@@ -13,17 +13,17 @@
   "type": "commonjs",
   "main": "server.ts",
   "scripts": {
-    "start": "ts-node ./server.ts"
+    "start": "tsx ./server.ts"
   },
   "dependencies": {
-    "@types/js-beautify": "^1.14.3",
-    "@types/node": "^26.6.12",
-    "@types/node-static": "^0.7.11",
-    "esbuild": "^0.25.4",
-    "esbuild-plugin-tsc": "^0.4.0",
-    "js-beautify": "^1.14.11",
-    "node-static": "^0.7.11",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.5.3"
+    "finalhandler": "2.1.1",
+    "serve-static": "2.2.1"
+  },
+  "devDependencies": {
+    "@types/finalhandler": "1.2.4",
+    "@types/node": "26.6.12",
+    "@types/serve-static": "2.2.0",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3"
   }
 }

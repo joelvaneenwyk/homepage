@@ -4,7 +4,6 @@
  */
 
 import { build, BuildOptions } from 'esbuild';
-import esbuildPluginTsc from 'esbuild-plugin-tsc';
 import { mkdir } from 'fs/promises';
 import { join, resolve } from 'path';
 
@@ -20,8 +19,7 @@ async function main(): Promise<void> {
     platform: 'node',
     tsconfig: join(serverRoot, 'tsconfig.json'),
     entryPoints: [join(serverRoot, 'server.ts')],
-    outfile: join(distRoot, 'server', 'server.js'),
-    plugins: [esbuildPluginTsc()]
+    outfile: join(distRoot, 'server', 'server.cjs')
   };
 
   await build(options);

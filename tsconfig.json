@@ -1,7 +1,8 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "module": "CommonJS",
+    "module": "NodeNext",
+    "types": ["node"],
     "sourceMap": true,
     "outDir": "./dist/dev",
     "strict": true,

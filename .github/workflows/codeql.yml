@@ -1,4 +1,4 @@
-name: 'CodeQL'
+name: CodeQL
 
 on:
   push:
@@ -7,64 +7,33 @@ on:
     branches: [main, develop]
   schedule:
     - cron: '44 6 * * 2'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+  security-events: write
 
 jobs:
   analyze:
-    name: Analyze
+    name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
-    timeout-minutes: 360
-    permissions:
-      actions: read
-      contents: read
-      security-events: write
-
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        language: ['javascript-typescript']
-
+        language: [javascript-typescript, actions, python]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: recursive
-          fetch-depth: 0
+          persist-credentials: false
 
-      # Has to be run before actions/setup-node.
-      # See: https://github.com/actions/setup-node/issues/480
-      - name: Enable corepack for yarn
-        run: corepack enable
-
-      - name: Use Node.js
-        uses: actions/setup-node@v7
-
-      - run: corepack enable
-      - run: sudo git config --system --add safe.directory /github/workspace
-
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: latest
-          extended: true
-
-      - name: Install Packages
-        run: |
-          yarn install
-
-      # We do not require Go installed but installing anyways so that we have the
-      # option to either install our own version of Hugo or run plugins.
-      - name: Setup Go
-        uses: actions/setup-go@v7
-        with:
-          go-version: stable
-
-      # Initializes the CodeQL tools for scanning.
-      - name: Initialize CodeQL
-        uses: github/codeql-action/init@v4
+      # These languages can be scanned without installing or executing project dependencies.
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: ${{ matrix.language }}
+          build-mode: none
 
-      - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v4
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
-          category: '/language:${{matrix.language}}'
+          category: '/language:${{ matrix.language }}'
