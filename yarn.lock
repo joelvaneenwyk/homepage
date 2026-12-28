@@ -1901,7 +1901,7 @@ __metadata:
     "@types/eslint__js": "npm:^8.42.3"
     "@types/finalhandler": "npm:^1"
     "@types/js-beautify": "npm:^1.14.3"
-    "@types/node": "npm:^22.15.17"
+    "@types/node": "npm:^26.6.12"
     "@types/node-static": "npm:^0.7.11"
     "@types/serve-static": "npm:^1"
     "@yarnpkg/cli": "npm:^4.6.0"
@@ -1960,7 +1960,7 @@ __metadata:
   resolution: "@joelvaneenwyk/server@workspace:src/server"
   dependencies:
     "@types/js-beautify": "npm:^1.14.3"
-    "@types/node": "npm:^22.15.17"
+    "@types/node": "npm:^26.6.12"
     "@types/node-static": "npm:^0.7.11"
     esbuild: "npm:^0.25.4"
     esbuild-plugin-tsc: "npm:^0.4.0"
@@ -1976,7 +1976,7 @@ __metadata:
   resolution: "@joelvaneenwyk/tools@workspace:src/tools"
   dependencies:
     "@types/js-beautify": "npm:^1.14.3"
-    "@types/node": "npm:^22.15.17"
+    "@types/node": "npm:^26.6.12"
     esbuild: "npm:^0.25.4"
     esbuild-plugin-tsc: "npm:^0.4.0"
     js-beautify: "npm:^1.14.11"
@@ -2420,12 +2420,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/node@npm:^22.15.17":
-  version: 22.15.17
-  resolution: "@types/node@npm:22.15.17"
+"@types/node@npm:^26.6.12":
+  version: 26.6.12
+  resolution: "@types/node@npm:26.6.12"
   dependencies:
-    undici-types: "npm:~6.21.0"
-  checksum: 10c0/fb92aa10b628683c5b965749f955bc2322485ecb0ea6c2f4cae5f2c7537a16834607e67083a9e9281faaae8d7dee9ada8d6a5c0de9a52c17d82912ef00c0fdd4
+    undici-types: "npm:~8.9.0"
+  checksum: 10c0/b14bf7f9c70115e5fb5d908e59546ec1573a3f04b3df49d49f35e1f439871361e52f585c7e4cb1c4d49e4246aa06f6909bce2570b63803eee13ccfa555786d31
   languageName: node
   linkType: hard
 
@@ -10892,10 +10892,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"undici-types@npm:~6.21.0":
-  version: 6.21.0
-  resolution: "undici-types@npm:6.21.0"
-  checksum: 10c0/c01ed51829b10aa72fc3ce64b747f8e74ae9b60eafa19a7b46ef624403508a54c526ffab06a14a26b3120d055e1104d7abe7c9017e83ced038ea5cf52f8d5e04
+"undici-types@npm:~8.9.0":
+  version: 8.9.0
+  resolution: "undici-types@npm:8.9.0"
+  checksum: 10c0/51c712c20c087368f62c6fc0f2bc49fa76bfe5dec28ff01584bb677ff29b0622569783c02d43e151143808c48c0503f804093bd2c491b10f2a830138034cb451
   languageName: node
   linkType: hard
 
