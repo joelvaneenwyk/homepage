@@ -63,6 +63,24 @@ header {
   }
 }
 
+header :focus-visible {
+  outline: 2px solid $single-link-color;
+  outline-offset: 2px;
+
+  [theme=dark] & {
+    outline-color: $single-link-color-dark;
+  }
+}
+
+#header-desktop:not(.open) #search-input-desktop {
+  visibility: hidden;
+}
+
+#search-toggle-desktop {
+  min-width: 24px;
+  text-align: center;
+}
+
 .search {
   position: relative;
 
@@ -73,7 +91,6 @@ header {
     width: 2.5rem;
     @include border-radius(.5rem);
     border: none;
-    outline: none;
     background-color: $header-background-color;
     vertical-align: baseline !important;
     @include transition(width 0.3s ease);
@@ -235,6 +252,9 @@ header {
       }
 
       .menu-toggle {
+        border: 0;
+        padding: .5rem;
+        background: transparent;
         line-height: 4rem;
         cursor: pointer;
         @include transition(width 0.3s ease);
@@ -328,7 +348,7 @@ header {
 
   &.open {
     .header-wrapper {
-      margin-top: -var(--header-height);
+      margin-top: calc(0px - var(--header-height));
     }
 
     .menu {

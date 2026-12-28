@@ -33,7 +33,7 @@
   ],
   "scripts": {
     "build": "concurrently -m 1 \"yarn:build:*\"",
-    "build:hugo": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic --gc --logLevel=debug --buildDrafts --buildExpired --buildFuture",
+    "build:hugo": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic --gc --logLevel=debug",
     "build:pretty": "prettier --config ./prettier.config.mjs --write \"**/*\"",
     "build:server": "yarn workspace @joelvaneenwyk/tools build",
     "build:theme": "npm run build:theme:babel && npm run build:theme:segmentit",
@@ -90,7 +90,7 @@
     "browserify": "^17.0.1",
     "concurrently": "^9.1.2",
     "core-js": "^3.40.0",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.25.4",
     "esbuild-plugin-tsc": "^0.4.0",
     "eslint": "^9.20.1",
     "eslint-config-prettier": "^10.0.1",

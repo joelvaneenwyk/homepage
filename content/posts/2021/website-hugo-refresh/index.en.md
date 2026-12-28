@@ -2,6 +2,7 @@
 title: "Hugo Website Refresh"
 date: 2021-08-11T15:58:26+08:00
 lastmod: 2021-08-11T15:58:26+08:00
+summary: "How I moved my old Blogger posts to Hugo and tracked down a build error caused by imported comments."
 description: "Switch to Hugo static site"
 tags: ["News", "Programming", "Web"]
 categories: ["News"]
