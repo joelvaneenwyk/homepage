@@ -1,3 +1,10 @@
 // ==============================
 // Override variables
 // ==============================
+
+// Keep the existing palette readable on white and dark backgrounds.
+$global-font-secondary-color: #595e68;
+$global-font-secondary-color-dark: #b6b8c2;
+$single-link-color: #176687;
+$single-link-color-dark: #86cce9;
+$global-link-hover-color: #176687;
