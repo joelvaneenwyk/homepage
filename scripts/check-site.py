@@ -89,9 +89,10 @@ def check(root, base):
 
     if not json.loads((root / "index.json").read_text(encoding="utf-8")):
         raise ValueError("Empty search index")
-    for icon in json.loads((root / "site.webmanifest").read_text())["icons"]:
-        if not local(urljoin(base, icon["src"])).is_file():
-            raise ValueError(f"Missing manifest icon: {icon['src']}")
+    for manifest in ("site.webmanifest", "manifest.json"):
+        for icon in json.loads((root / manifest).read_text(encoding="utf-8"))["icons"]:
+            if not local(urljoin(base, icon["src"])).is_file():
+                raise ValueError(f"Missing icon in {manifest}: {icon['src']}")
 
     sitemap = ET.parse(root / "sitemap.xml")
     urls = {loc.text for loc in sitemap.findall(".//{*}loc")}
