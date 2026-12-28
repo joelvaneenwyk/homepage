@@ -1,13 +1,5 @@
-/**
- * Use 'js-beautify' to pretty up the HTML files.
- */
-/**
- * Reads in the server TypeScript and converts it into a JavaScript file and a
- * bundled JavaScript with all dependencies baked in using esbuild.
- */
-
 import fs from 'fs';
-import { html } from 'js-beautify';
+import { format } from 'prettier';
 import path, { join, resolve } from 'path';
 
 function getFiles(directory: fs.PathLike): string[] {
@@ -31,24 +23,18 @@ function getRelativePath(inputPath: string): string {
   return inputPath.replace(absolutePath, '').replace(/\\/g, '/');
 }
 
-function main(): void {
+async function main(): Promise<void> {
   const root = resolve('../../');
   const distRoot = join(root, 'dist');
   const files = getFiles(distRoot);
-  files
-    .filter((filename) => filename.includes('.html'))
-    .forEach((filename) => {
-      const data = fs.readFileSync(filename, 'utf8');
-      const pretty = html(data, {
-        indent_size: 2,
-        preserve_newlines: false
-      });
-
-      if (data !== pretty) {
-        fs.writeFileSync(filename, pretty);
-        console.log(`Beautified: '${getRelativePath(filename)}'`);
-      }
-    });
+  for (const filename of files.filter(file => file.endsWith('.html'))) {
+    const data = fs.readFileSync(filename, 'utf8');
+    const pretty = await format(data, { parser: 'html', tabWidth: 2 });
+    if (data !== pretty) {
+      fs.writeFileSync(filename, pretty);
+      console.log('Beautified:', getRelativePath(filename));
+    }
+  }
 
   console.log(`Beautified output files: ${distRoot}`);
 }

@@ -16,6 +16,32 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  dependencies:
+    name: Check dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - name: Install the pinned Yarn distribution
+        run: |
+          npm install --prefix "$RUNNER_TEMP/corepack" --ignore-scripts --no-audit --no-fund corepack@0.37.0
+          echo "$RUNNER_TEMP/corepack/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Verify lockfile, check advisories and test the local tools
+        run: |
+          corepack yarn install --immutable --mode=skip-build
+          corepack yarn npm audit --all --recursive
+          corepack yarn workspace loveit-src check-assets
+          corepack yarn workspace loveit-src build-typeit
+          git diff --exit-code -- themes/base/assets/lib/typeit/index.umd.js
+          corepack yarn lint
+          corepack yarn test
+
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -27,8 +53,21 @@ jobs:
 
       - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
         with:
-          hugo-version: '0.145.0'
+          hugo-version: '0.173.2'
           extended: true
+
+      - name: Install Dart Sass for Hugo
+        env:
+          SASS_VERSION: '2.3.0'
+          SASS_SHA256: '984ea3cd59de90485452afba0676abcce7e7bc218c37257c81271fa7e34cd268'
+        run: |
+          cd "$RUNNER_TEMP"
+          curl --fail --silent --show-error --location --retry 3 \
+            "https://github.com/sass/dart-sass/releases/download/$SASS_VERSION/dart-sass-$SASS_VERSION-linux-x64.tar.gz" \
+            --output dart-sass.tar.gz
+          echo "$SASS_SHA256  dart-sass.tar.gz" | sha256sum --check
+          tar -xzf dart-sass.tar.gz
+          echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       # Keep the production URL in hugo.toml. Check it independently here.
       - name: Build and verify the custom domain
@@ -57,7 +96,7 @@ jobs:
   deploy_azure:
     name: Deploy Azure
     if: github.event_name == 'push'
-    needs: build
+    needs: [build, dependencies]
     permissions: {}
     runs-on: ubuntu-latest
     steps:
@@ -78,7 +117,7 @@ jobs:
   deploy_pages:
     name: Deploy Pages
     if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
-    needs: build
+    needs: [build, dependencies]
     runs-on: ubuntu-latest
     permissions:
       pages: write

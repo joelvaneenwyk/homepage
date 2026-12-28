@@ -4,8 +4,6 @@ import { createServer } from 'http';
 import { dirname, join } from 'path';
 import process from 'process';
 
-// We import this later so that we can get details above first in case there
-// are setup issues with Yarn or PNP
 import serveStatic from 'serve-static';
 
 function findProjectRoot(startPath: string): string {
@@ -20,28 +18,7 @@ function findProjectRoot(startPath: string): string {
 }
 
 const root = findProjectRoot(__dirname);
-const cwd = process.cwd();
-
-// Use a default port unless it's specified in server config
 const port = process.env.PORT || 13020;
-
-console.log(`Server root: ${root}`);
-console.log(`Current directory: ${cwd}`);
-
-console.log('\n===\nls .\n===\n');
-fs.readdirSync(cwd).forEach((file: string) => {
-  console.log(file);
-});
-
-console.log('\n===\nls .yarn\n===\n');
-if (fs.existsSync(join(root, '.yarn'))) {
-  fs.readdirSync(join(root, '.yarn')).forEach((file: string) => {
-    console.log(file);
-  });
-}
-
-console.log('\n===\nStarting Server\n===\n');
-console.log(`Listening: http://localhost:${port}`);
 
 if (process.argv[2] === '--test') {
   console.log('Simple import test, skipping server.');
@@ -54,5 +31,5 @@ if (process.argv[2] === '--test') {
   });
 
   // Listen
-  server.listen(port);
+  server.listen(port, () => console.log('Listening on port', port));
 }

@@ -76,6 +76,17 @@ class Theme {
     if (this.config.twemoji) twemoji.parse(document.body);
   }
 
+  initLanguageSelect() {
+    document.querySelectorAll('.language-select').forEach(select => {
+      select.addEventListener('change', () => {
+        const target = new URL(select.value, window.location.href);
+        if (target.origin === window.location.origin && target.protocol === window.location.protocol) {
+          window.location.assign(target.href);
+        }
+      });
+    });
+  }
+
   initMenuMobile() {
     const $menuToggleMobile = document.getElementById('menu-toggle-mobile');
     const $menuMobile = document.getElementById('menu-mobile');
@@ -912,6 +923,7 @@ class Theme {
       this.initRaw();
       this.initSVGIcon();
       this.initTwemoji();
+      this.initLanguageSelect();
       this.initMenuMobile();
       this.initSwitchTheme();
       this.initSearch();

@@ -29,27 +29,30 @@ Based on the previous version of this site, there were a lot of learnings. The p
 
 ## Build and Run
 
-1. [Install Hugo](https://gohugo.io/getting-started/installing/)
-   - Recommend using [Scoop](https://scoop.sh/) on Windows
-2. Install Heroku CLI
-3. From the root, run `heroku git:remote -a jvaneenwyk` so that the app name is assigned
-4. Install NodeJS
-5. Install Yarn
-6. Run `yarn install`
-7. Run `yarn start` or just `hugo server`
+For a local preview, install [Hugo Extended](https://gohugo.io/installation/) and
+[Dart Sass](https://sass-lang.com/install/) on your PATH. CI uses Hugo 0.173.2
+and Dart Sass 2.3.0. Run `hugo server` from the repository root.
 
-### Windows Setup
+To check the production build, use Python 3 and run the following commands.
 
-1. Install [Scoop](https://scoop.sh/). Open a PowerShell terminal (version 5.1 or later) and run:
+```sh
+hugo --cleanDestinationDir --destination dist/www
+python scripts/check-site.py dist/www https://joelvaneenwyk.com/
+```
 
-   ```powershell
-   # Optional: Needed to run a remote script the first time
-   Set-ExecutionPolicy RemoteSigned -Scope CurrentUser
-   irm get.scoop.sh | iex
-   ```
+The developer tools use Node.js 26 and [Corepack](https://github.com/nodejs/corepack)
+to run the Yarn version pinned in `package.json`. Run these checks from the root.
 
-2. [Install Hugo](https://gohugo.io/getting-started/installing/): `scoop install hugo-extended`
-3. Start Hugo server: `hugo server`
+```sh
+corepack yarn install --immutable --mode=skip-build
+corepack yarn npm audit --all --recursive
+corepack yarn workspace loveit-src check-assets
+corepack yarn lint
+corepack yarn test
+```
+
+See the [dependency update report](docs/reports/2026-12-28-dependency-security.md)
+for the update decisions and verification steps.
 
 ## Resources
 
