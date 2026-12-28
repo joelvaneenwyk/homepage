@@ -1,0 +1,128 @@
+"""Check a built Hugo site offline. Run from the source checkout with Hugo on PATH."""
+
+import argparse
+import base64
+import csv
+import hashlib
+import io
+import json
+import os
+import subprocess
+import xml.etree.ElementTree as ET
+from functools import cache
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+
+
+@cache
+def integrity(path):
+    digest = hashlib.sha512(path.read_bytes()).digest()
+    return "sha512-" + base64.b64encode(digest).decode("ascii")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.canonicals = []
+        self.assets = []
+        self.social = {}
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        rel = (attrs.get("rel") or "").lower().split()
+        if tag == "meta":
+            self.social[attrs.get("property") or attrs.get("name")] = attrs.get("content")
+        if tag == "link" and "canonical" in rel:
+            self.canonicals.append(attrs.get("href"))
+        if tag == "script" and "src" in attrs:
+            self.assets.append((attrs["src"], attrs.get("integrity")))
+        if tag == "link" and ("stylesheet" in rel or attrs.get("as") in ("style", "script")):
+            self.assets.append((attrs.get("href"), attrs.get("integrity")))
+
+
+def check(root, base):
+    def local(url):
+        if not url or not url.startswith(base):
+            raise ValueError(f"Expected a URL under {base}, got {url!r}")
+        path = (root / unquote(urlsplit(url[len(base):]).path)).resolve()
+        if not path.is_relative_to(root):
+            raise ValueError(f"Path outside build directory: {url}")
+        return path / "index.html" if path.is_dir() else path
+
+    # Let Hugo resolve draft URLs using the same permalink rules as the build.
+    drafts = subprocess.check_output(
+        ["hugo", "list", "drafts"], text=True, encoding="utf-8",
+        env={**os.environ, "HUGO_BASEURL": base},
+    )
+    for row in csv.DictReader(io.StringIO(drafts)):
+        if local(row["permalink"]).is_file():
+            raise ValueError(f"Draft published: {row['path']}")
+
+    canonical = {}
+    assets = set()
+    for path in root.rglob("*.html"):
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        canonical[path] = page.canonicals
+        if path in (root / "index.html", root / "about/index.html"):
+            if [page.social.get("og:url")] != page.canonicals:
+                raise ValueError(f"Incorrect canonical or social URL in {path}")
+            for name in ("og:image", "twitter:image"):
+                if not local(page.social.get(name)).is_file():
+                    raise ValueError(f"Missing {name} in {path}")
+        location = urljoin(base, path.relative_to(root).as_posix())
+        for src, expected in page.assets:
+            if not src:
+                raise ValueError(f"Missing asset URL in {path}")
+            url = urljoin(location, src)
+            host = (urlsplit(url).hostname or "").rstrip(".")
+            if host == "polyfill.io" or host.endswith(".polyfill.io"):
+                raise ValueError(f"Obsolete Polyfill.io dependency in {path}")
+            if urlsplit(url).netloc != urlsplit(base).netloc:
+                continue
+            asset = local(url)
+            if integrity(asset) != expected:
+                raise ValueError(f"Missing or incorrect integrity in {path} for {src}")
+            assets.add(asset)
+
+    if not json.loads((root / "index.json").read_text(encoding="utf-8")):
+        raise ValueError("Empty search index")
+    for icon in json.loads((root / "site.webmanifest").read_text())["icons"]:
+        if not local(urljoin(base, icon["src"])).is_file():
+            raise ValueError(f"Missing manifest icon: {icon['src']}")
+
+    sitemap = ET.parse(root / "sitemap.xml")
+    urls = {loc.text for loc in sitemap.findall(".//{*}loc")}
+    if base not in urls:
+        raise ValueError(f"Homepage missing from sitemap: {base}")
+    for url in urls:
+        if canonical.get(local(url)) != [url]:
+            raise ValueError(f"Missing page or wrong canonical: {url}")
+
+    if f"Sitemap: {base}sitemap.xml" not in (root / "robots.txt").read_text().splitlines():
+        raise ValueError("Missing or incorrect sitemap in robots.txt")
+
+    feed = ET.parse(root / "index.xml")
+    items = feed.findall("channel/item")
+    if feed.findtext("channel/link") != base or not items:
+        raise ValueError("Missing RSS items or incorrect RSS site URL")
+    for item in items:
+        for field in ("link", "guid"):
+            if not local(item.findtext(field)).is_file():
+                raise ValueError(f"Broken RSS {field} for {item.findtext('title')}")
+
+    print(f"{base} — {len(urls)} sitemap pages, {len(items)} RSS entries, "
+          f"{len(assets)} local scripts and styles verified")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("site_dir", nargs="?", type=Path, default=Path("dist/www"))
+    parser.add_argument("base_url", nargs="?", default="https://joelvaneenwyk.com/")
+    args = parser.parse_args()
+    try:
+        check(args.site_dir.resolve(), args.base_url.rstrip("/") + "/")
+    except (ValueError, OSError, ET.ParseError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"Site validation failed: {exc}")
