@@ -1,3 +1,19 @@
 // ==============================
 // Custom style
 // ==============================
+
+.home-subtitle a {
+  color: $single-link-color;
+  white-space: nowrap;
+  [theme=dark] & { color: $single-link-color-dark; }
+}
+
+.home-subtitle a, .single .post-meta a, .single .content p a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+@media (max-width: 355px) {
+  #header-mobile { --header-title-font-size: 1.18rem; }
+  .home-subtitle a { font-size: .91rem; }
+}
