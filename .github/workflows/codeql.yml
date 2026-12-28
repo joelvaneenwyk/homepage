@@ -54,7 +54,7 @@ jobs:
       # We do not require Go installed but installing anyways so that we have the
       # option to either install our own version of Hugo or run plugins.
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: stable
 
