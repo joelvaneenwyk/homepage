@@ -1,0 +1,21 @@
+[en.params]
+description = "Joel Van Eenwyk is a software engineer in Portland, Oregon, focused on developer tools and real-time physics. Previously at Microsoft and Havok."
+keywords = ["Joel Van Eenwyk", "developer tools", "real-time physics", "Havok"]
+
+[en.params.home.profile]
+subtitle = """I build developer tools and work on real-time physics. Previously at Microsoft and Havok.<br>
+<a href="https://joelvaneenwyk.github.io/py-launch-lab/report/">Python Launch Lab</a> · <a href="https://github.com/physics-playground/PEEL" title="Physics Engine Evaluation Lab">PEEL</a> · <a href="https://www.youtube.com/watch?v=TPIIT6SK9vA" title="Havok and Unity physics">Unity talk</a>"""
+
+[en.params.social]
+MobyGames = false
+RSS = { url = "index.xml" }
+
+[en.menu]
+main = [
+  { identifier = "posts", name = "Posts", url = "posts/", weight = 1 },
+  { identifier = "tags", name = "Tags", url = "tags/", weight = 2 },
+  { identifier = "categories", name = "Categories", url = "categories/", weight = 3 },
+  { identifier = "documentation", name = "Docs", url = "categories/documentation/", weight = 4 },
+  { identifier = "about", name = "About", url = "about/", weight = 5 },
+  { identifier = "github", title = "GitHub", pre = "<i class='fab fa-github fa-fw'></i>", url = "https://github.com/joelvaneenwyk", weight = 6 },
+]

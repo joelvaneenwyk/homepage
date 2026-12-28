@@ -77,10 +77,12 @@ class Theme {
         $menuToggleMobile.addEventListener('click', () => {
             document.body.classList.toggle('blur');
             $menuToggleMobile.classList.toggle('active');
+            $menuToggleMobile.setAttribute('aria-expanded', String($menuToggleMobile.classList.contains('active')));
             $menuMobile.classList.toggle('active');
         }, false);
         this._menuMobileOnClickMask = this._menuMobileOnClickMask || (() => {
             $menuToggleMobile.classList.remove('active');
+            $menuToggleMobile.setAttribute('aria-expanded', 'false');
             $menuMobile.classList.remove('active');
         });
         this.clickMaskEventSet.add(this._menuMobileOnClickMask);
@@ -123,6 +125,7 @@ class Theme {
                 $header.classList.remove('open');
                 document.body.classList.remove('blur');
                 document.getElementById('menu-toggle-mobile').classList.remove('active');
+                document.getElementById('menu-toggle-mobile').setAttribute('aria-expanded', 'false');
                 document.getElementById('menu-mobile').classList.remove('active');
                 $searchLoading.style.display = 'none';
                 $searchClear.style.display = 'none';
@@ -407,7 +410,11 @@ class Theme {
         for (let num = 1; num <= 6; num++) {
             this.util.forEach(document.querySelectorAll('.single .content > h' + num), $header => {
                 $header.classList.add('headerLink');
-                $header.insertAdjacentHTML('afterbegin', `<a href="#${$header.id}" class="header-mark"></a>`);
+                const link = document.createElement('a');
+                link.className = 'header-mark';
+                link.href = '#' + $header.id;
+                link.setAttribute('aria-label', 'Link to ' + $header.textContent);
+                $header.prepend(link);
             });
         }
     }

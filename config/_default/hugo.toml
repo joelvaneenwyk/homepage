@@ -1,0 +1,20 @@
+# Shared by local builds and releases. The Pages build overrides the base URL.
+baseURL = "https://joelvaneenwyk.com/"
+
+[privacy.x]
+enableDNT = true
+
+[languages.en.params.app]
+svgFavicon = "favicon.svg"
+
+[languages.en.params.search]
+type = "lunr"
+
+[params.page.seo.publisher]
+logoUrl = "images/logo.png"
+
+[params.analytics]
+enable = false
+
+[params.cdn]
+data = ""
