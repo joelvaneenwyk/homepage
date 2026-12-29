@@ -45,6 +45,8 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    env:
+      PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -70,9 +72,14 @@ jobs:
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
       - name: Build and verify the custom domain and GitHub Pages mirror
-        env:
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python3 scripts/check-site.py --build --pages-url "$PAGES_URL"
+
+      - name: Test navigation and search in the runner's Chrome
+        timeout-minutes: 3
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser"
+          "$RUNNER_TEMP/browser/bin/python" -m pip install --only-binary=:all: playwright==1.62.0
+          "$RUNNER_TEMP/browser/bin/python" scripts/check-browser.py
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
