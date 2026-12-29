@@ -37,7 +37,14 @@
 
       .post-info-md {
         font-size: 0.8rem;
-        width: 8rem;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .25rem .75rem;
+        margin-inline-end: .75rem;
+
+        a {
+          white-space: nowrap;
+        }
 
         @include link(false, false);
       }
