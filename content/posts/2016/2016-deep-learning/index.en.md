@@ -9,8 +9,6 @@ weight: 2
 draft: false
 toc:
   auto: false
-math:
-  enable: true
 ---
 
 Turns out deep learning is kind of a big deal right now and for good reason. It's cool, powerful, GPU-friendly, and just pretty great. I wanted to be a part of the fun and realized it wasn't as easy to do for Windows developers. But the good news is that it is actually supported.
