@@ -7,6 +7,7 @@ import hashlib
 import io
 import json
 import os
+import re
 import subprocess
 import xml.etree.ElementTree as ET
 from functools import cache
@@ -51,8 +52,16 @@ def check_incident(root, base, urls, search):
         raise ValueError("Incident missing from sitemap or search")
 
     document = (root / route / "index.html").read_text(encoding="utf-8")
-    if "BlogPosting" in document or "post-meta" in document or '"author"' in document:
-        raise ValueError("Incident rendered as an authored blog post")
+    # The site-wide copyright holder also uses class="author".
+    if "post-meta" in document or "post-author" in document:
+        raise ValueError("Incident shows a blog byline")
+    metadata = re.findall(r'<script type="application/ld\+json">(.*?)</script>', document, re.S)
+    if not metadata:
+        raise ValueError("Missing incident metadata")
+    for block in metadata:
+        data = json.loads(block)
+        if data.get("@type") != "WebPage" or "author" in data or data.get("url") != url:
+            raise ValueError("Incorrect incident metadata")
 
     def links_to_incident(path):
         page = Page()
