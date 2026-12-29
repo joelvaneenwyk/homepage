@@ -7,7 +7,11 @@
         {{- $src = printf "%v/%v.svg" $prefix . -}}
     {{- end -}}
     {{- if (urls.Parse $src).Host | not -}}
-        {{- $src = (resources.Get $src | minify).RelPermalink -}}
+        {{- with resources.Get $src -}}
+            {{- $src = (. | minify).RelPermalink -}}
+        {{- else -}}
+            {{- errorf "Missing local icon %q. Add it under assets/ or change the icon configuration." $src -}}
+        {{- end -}}
     {{- end -}}
     <i data-svg-src="{{ $src }}" aria-hidden="true"></i>
 {{- end -}}
