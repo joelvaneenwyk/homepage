@@ -9,8 +9,6 @@ tags: ["News", "Programming", "JavaScript"]
 categories: ["documentation"]
 toc:
   auto: false
-math:
-  enable: true
 ---
 
 As it happens, we can't actually build native plugins since VSCode is built off Javascript/Typescript.
