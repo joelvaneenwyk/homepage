@@ -1,6 +1,8 @@
 {{- $posts := where .Site.RegularPages "Type" "posts" -}}
+{{- $featured := where .Site.RegularPages "Params.showinrecent" true -}}
+{{- $recent := where (union $posts $featured) "Params.hiddenfromhomepage" "!=" true -}}
 <ul class="recent-posts">
-  {{- range first 3 (where $posts "Params.hiddenFromHomePage" "!=" true).ByDate.Reverse }}
+  {{- range first 3 $recent.ByDate.Reverse }}
     <li>
       <a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>

@@ -2,6 +2,7 @@
 title: "Incident report: Broken www links and a stalled Azure deployment"
 date: 2026-12-28T09:15:00-08:00
 type: incident
+showInRecent: true
 categories: ["Documentation"]
 description: "How a missing DNS record broke www links, why Azure kept serving an older release, and how both repairs were verified."
 comment: false
