@@ -2,18 +2,88 @@
 // Custom style
 // ==============================
 
-.home-subtitle a {
-  color: $single-link-color;
-  white-space: nowrap;
-  [theme=dark] & { color: $single-link-color-dark; }
-}
-
-.home-subtitle a, .single .post-meta a, .single .content p a {
+.single .post-meta a, .single .content p a, .single.special .content li a {
   text-decoration: underline;
   text-underline-offset: .16em;
 }
 
+.home {
+  width: 100%;
+  max-width: 46rem;
+  padding-bottom: 2rem;
+
+  .home-profile {
+    transform: none;
+    padding: 2.5rem 0 1rem;
+
+    .home-title {
+      font-size: 2rem;
+      padding-block: 0;
+    }
+
+    @media (min-width: 40rem) {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      column-gap: 1.5rem;
+      text-align: left;
+
+      .home-avatar {
+        grid-row: 1 / 4;
+        align-self: center;
+      }
+    }
+  }
+
+  .single .content {
+    h2 {
+      margin: 1.5rem 0 .75rem;
+    }
+
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+
+    #active-projects + ul {
+      display: grid;
+      gap: .75rem 2rem;
+
+      @media (min-width: 40rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      a {
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+    }
+
+    .recent-posts li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .5rem 0;
+      border-top: 1px solid $global-border-color;
+      [theme=dark] & { border-color: $global-border-color-dark; }
+    }
+
+    time {
+      white-space: nowrap;
+      font-size: .875rem;
+      color: $global-font-secondary-color;
+      [theme=dark] & { color: $global-font-secondary-color-dark; }
+    }
+  }
+}
+
+@media (min-width: 681px) and (max-width: 840px) {
+  #header-desktop .header-wrapper {
+    --header-title-font-size: 1.125rem;
+    .menu .menu-item { margin-inline: .25rem; }
+  }
+}
+
 @media (max-width: 355px) {
   #header-mobile { --header-title-font-size: 1.18rem; }
-  .home-subtitle a { font-size: .91rem; }
 }

@@ -3,8 +3,11 @@ description = "Joel Van Eenwyk is a software engineer in Portland, Oregon, focus
 keywords = ["Joel Van Eenwyk", "developer tools", "real-time physics", "Havok"]
 
 [en.params.home.profile]
-subtitle = """I build developer tools and work on real-time physics. Previously at Microsoft and Havok.<br>
-<a href="https://joelvaneenwyk.github.io/py-launch-lab/report/">Python Launch Lab</a> · <a href="https://github.com/physics-playground/PEEL" title="Physics Engine Evaluation Lab">PEEL</a> · <a href="https://www.youtube.com/watch?v=TPIIT6SK9vA" title="Havok and Unity physics">Unity talk</a>"""
+title = "Joel Van Eenwyk"
+subtitle = "I’m a software engineer in Portland, Oregon. I build developer tools and work on real-time physics. Previously at Microsoft and Havok."
+
+[en.params.home.posts]
+enable = false
 
 [en.params.social]
 MobyGames = false
@@ -12,6 +15,7 @@ RSS = { url = "index.xml" }
 
 [en.menu]
 main = [
+  { identifier = "home", name = "Home", pageRef = "/", title = "Home", weight = -1 },
   { identifier = "posts", name = "Posts", url = "posts/", weight = 1 },
   { identifier = "tags", name = "Tags", url = "tags/", weight = 2 },
   { identifier = "categories", name = "Categories", url = "categories/", weight = 3 },

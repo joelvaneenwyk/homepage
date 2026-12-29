@@ -1,0 +1,9 @@
+{{- $posts := where .Site.RegularPages "Type" "posts" -}}
+<ul class="recent-posts">
+  {{- range first 3 (where $posts "Params.hiddenFromHomePage" "!=" true).ByDate.Reverse }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title | emojify }}</a>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+    </li>
+  {{- end }}
+</ul>
