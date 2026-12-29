@@ -27,10 +27,13 @@ class Page(HTMLParser):
         self.canonicals = []
         self.assets = []
         self.social = {}
+        self.links = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         rel = (attrs.get("rel") or "").lower().split()
+        if tag == "a" and attrs.get("href"):
+            self.links.append(attrs["href"])
         if tag == "meta":
             self.social[attrs.get("property") or attrs.get("name")] = attrs.get("content")
         if tag == "link" and "canonical" in rel:
@@ -39,6 +42,35 @@ class Page(HTMLParser):
             self.assets.append((attrs["src"], attrs.get("integrity")))
         if tag == "link" and ("stylesheet" in rel or attrs.get("as") in ("style", "script")):
             self.assets.append((attrs.get("href"), attrs.get("integrity")))
+
+
+def check_incident(root, base, urls, search):
+    route = "when-www-stopped-working/"
+    url = base + route
+    if url not in urls or not any(urljoin(base, row["uri"]) == url for row in search):
+        raise ValueError("Incident missing from sitemap or search")
+
+    document = (root / route / "index.html").read_text(encoding="utf-8")
+    if "BlogPosting" in document or "post-meta" in document or '"author"' in document:
+        raise ValueError("Incident rendered as an authored blog post")
+
+    def links_to_incident(path):
+        page = Page()
+        page.feed(path.read_text(encoding="utf-8"))
+        page.close()
+        location = urljoin(base, path.relative_to(root).as_posix())
+        return any(urljoin(location, href) == url for href in page.links)
+
+    if not links_to_incident(root / "categories/documentation/index.html"):
+        raise ValueError("Incident missing from Docs")
+    for section in ("", "posts", "categories/news"):
+        directory = root / section
+        for path in [directory / "index.html", *directory.glob("page/*/index.html")]:
+            if path.is_file() and links_to_incident(path):
+                raise ValueError(f"Incident listed as a post in {path}")
+    for path in root.rglob("index.xml"):
+        if any(item.findtext("link") == url for item in ET.parse(path).findall("channel/item")):
+            raise ValueError(f"Incident listed in post feed {path}")
 
 
 def check(root, base):
@@ -87,7 +119,8 @@ def check(root, base):
                 raise ValueError(f"Missing or incorrect integrity in {path} for {src}")
             assets.add(asset)
 
-    if not json.loads((root / "index.json").read_text(encoding="utf-8")):
+    search = json.loads((root / "index.json").read_text(encoding="utf-8"))
+    if not search:
         raise ValueError("Empty search index")
     for manifest in ("site.webmanifest", "manifest.json"):
         for icon in json.loads((root / manifest).read_text(encoding="utf-8"))["icons"]:
@@ -96,6 +129,7 @@ def check(root, base):
 
     sitemap = ET.parse(root / "sitemap.xml")
     urls = {loc.text for loc in sitemap.findall(".//{*}loc")}
+    check_incident(root, base, urls, search)
     if base not in urls:
         raise ValueError(f"Homepage missing from sitemap: {base}")
     for url in urls:
