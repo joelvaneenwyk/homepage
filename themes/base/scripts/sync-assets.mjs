@@ -10,6 +10,20 @@ const versions = require('../package.json').devDependencies;
 const inventory = join(root, 'assets/lib/VERSION');
 let manifest = readFileSync(inventory, 'utf8');
 const assets = 'assets/lib/';
+
+// Include disabled services, which a normal Hugo build won't exercise.
+const social = readFileSync(join(root, 'assets/data/social.yml'), 'utf8');
+const share = readFileSync(join(root, 'layouts/partials/plugin/share.html'), 'utf8');
+const icons = new Set(readdirSync(join(root, assets, 'simple-icons/icons')));
+for (const [, slug] of [
+  ...social.matchAll(/^\s*Simpleicons:\s*["']?([\w-]+)/gm),
+  ...share.matchAll(/dict\s+"Simpleicons"\s+"([^"]+)"/g)
+]) {
+  if (!icons.has(slug + '.svg')) {
+    throw new Error('Missing Simple Icon: ' + slug + '.svg. See assets/lib/simple-icons/README.md.');
+  }
+}
+
 const files = {
   'animate.css': { 'animate.min.css': 'animate/animate.min.css' },
   'autocomplete.js': { 'dist/autocomplete.min.js': 'autocomplete/autocomplete.min.js' },

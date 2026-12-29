@@ -23,12 +23,7 @@
   },
   "scripts": {
     "babel": "babel src/js --out-file assets/js/theme.js",
-    "build": "npm run babel && hugo --source=exampleSite --themesDir ../.. --gc",
     "build-lunr-segmentit": "esbuild src/lib/lunr/lunr.segmentit.js --bundle --minify --outfile=assets/lib/lunr/lunr.segmentit.js",
-    "start": "npm run babel && hugo server --source=exampleSite --themesDir ../.. -D --disableFastRender",
-    "start-production": "npm run babel && hugo server --source=exampleSite --themesDir ../.. -D --disableFastRender -e production",
-    "check": "htmlproofer exampleSite/public --check-html --allow-hash-href --empty-alt-ignore --disable-external",
-    "copy": "rm -rf resources && cp -rf exampleSite/resources resources",
     "build:assets": "yarn babel && yarn build-lunr-segmentit && yarn build-typeit",
     "build-typeit": "node scripts/build-typeit.mjs",
     "sync-assets": "node scripts/sync-assets.mjs --write",

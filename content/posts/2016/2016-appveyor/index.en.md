@@ -9,8 +9,6 @@ weight: 2
 draft: false
 toc:
   auto: false
-math:
-  enable: true
 ---
 
 After my very positive experience with Travis CI (see

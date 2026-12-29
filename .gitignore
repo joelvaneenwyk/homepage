@@ -7,7 +7,6 @@
 .tmp
 .env
 .env.*
-!.env.template
 .hugo_build.lock
 *.log
 
@@ -25,7 +24,6 @@ yarn-error.log
 #
 
 node_modules/
-bower_components/
 joelvaneenwyk-*.tgz
 
 #
@@ -47,7 +45,6 @@ joelvaneenwyk-*.tgz
 
 # Hugo default output directory
 public/
-/exampleSite/resources/
 
 build/
 

@@ -1,4 +1,4 @@
-"""Check a built Hugo site offline. Run from the source checkout with Hugo on PATH."""
+"""Verify Hugo output offline or build and check both publishing targets."""
 
 import argparse
 import base64
@@ -16,6 +16,10 @@ from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
 
+PRODUCTION_URL = "https://joelvaneenwyk.com/"
+PAGES_URL = "https://joelvaneenwyk.github.io/homepage/"
+
+
 @cache
 def integrity(path):
     digest = hashlib.sha512(path.read_bytes()).digest()
@@ -29,12 +33,22 @@ class Page(HTMLParser):
         self.assets = []
         self.social = {}
         self.links = []
+        self.menu = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         rel = (attrs.get("rel") or "").lower().split()
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            if "menu-item" in (attrs.get("class") or "").split():
+                self.menu.append(attrs["href"])
+        if tag == "img":
+            self.images.extend(attrs[key] for key in ("src", "data-src") if key in attrs)
+        if "data-svg-src" in attrs:
+            self.images.append(attrs["data-svg-src"])
+        if tag == "link" and {"icon", "apple-touch-icon", "mask-icon"}.intersection(rel):
+            self.images.append(attrs.get("href"))
         if tag == "meta":
             self.social[attrs.get("property") or attrs.get("name")] = attrs.get("content")
         if tag == "link" and "canonical" in rel:
@@ -114,6 +128,20 @@ def check(root, base):
                 if not local(page.social.get(name)).is_file():
                     raise ValueError(f"Missing {name} in {path}")
         location = urljoin(base, path.relative_to(root).as_posix())
+        resources = page.images.copy()
+        if path == root / "index.html":
+            if not page.menu:
+                raise ValueError("Homepage navigation is empty")
+            resources.extend(page.menu)
+        for src in resources:
+            if not src:
+                raise ValueError(f"Empty image or menu URL in {path}")
+            url = urljoin(location, src)
+            parsed = urlsplit(url)
+            if parsed.scheme not in ("http", "https") or parsed.netloc != urlsplit(base).netloc:
+                continue
+            if not local(url).is_file():
+                raise ValueError(f"Missing image or menu target in {path}: {src}")
         for src, expected in page.assets:
             if not src:
                 raise ValueError(f"Missing asset URL in {path}")
@@ -161,12 +189,33 @@ def check(root, base):
           f"{len(assets)} local scripts and styles verified")
 
 
+def build_and_check(pages_url):
+    os.chdir(Path(__file__).resolve().parents[1])
+    for directory, base in (("dist/www", PRODUCTION_URL), ("dist/pages", pages_url)):
+        command = ["hugo", "--cleanDestinationDir", "--destination", directory]
+        # Let Hugo read the production URL from config so an incorrect value fails validation.
+        if directory == "dist/pages":
+            command.extend(["--baseURL", base])
+        subprocess.run(command, check=True)
+        check(Path(directory).resolve(), base)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("site_dir", nargs="?", type=Path, default=Path("dist/www"))
-    parser.add_argument("base_url", nargs="?", default="https://joelvaneenwyk.com/")
+    parser.add_argument("--build", action="store_true", help="build and verify both sites")
+    parser.add_argument("--pages-url", help="override the mirror URL for --build")
+    parser.add_argument("site_dir", nargs="?", type=Path)
+    parser.add_argument("base_url", nargs="?")
     args = parser.parse_args()
+    if args.build and args.site_dir is not None:
+        parser.error("--build cannot be combined with a site directory or base URL")
+    if args.pages_url is not None and not args.build:
+        parser.error("--pages-url requires --build")
     try:
-        check(args.site_dir.resolve(), args.base_url.rstrip("/") + "/")
+        if args.build:
+            build_and_check((args.pages_url or PAGES_URL).rstrip("/") + "/")
+        else:
+            directory = args.site_dir or Path("dist/www")
+            check(directory.resolve(), (args.base_url or PRODUCTION_URL).rstrip("/") + "/")
     except (ValueError, OSError, ET.ParseError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"Site validation failed: {exc}")

@@ -13,7 +13,8 @@
   "type": "commonjs",
   "main": "server.ts",
   "scripts": {
-    "start": "tsx ./server.ts"
+    "start": "tsx ./server.ts",
+    "typecheck": "tsc --version && tsc --noEmit"
   },
   "dependencies": {
     "finalhandler": "2.1.1",

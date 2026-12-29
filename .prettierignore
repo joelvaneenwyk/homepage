@@ -1,12 +1,9 @@
 dist/
 
-asserts/
+assets/
 content/
 themes/
 static/
-server/data/
-server/static/
-server/views/
 
 .idea/
 node_modules/
@@ -26,5 +23,3 @@ yarn.lock
 
 LICENSE
 .editorconfig
-.env.template
-.prototools

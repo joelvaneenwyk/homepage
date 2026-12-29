@@ -12,7 +12,7 @@
   ],
   "homepage": "https://joelvaneenwyk.com",
   "bugs": {
-    "url": "https://github.com/joelvaneenwyk/workspace/issues",
+    "url": "https://github.com/joelvaneenwyk/homepage/issues",
     "email": "joel.vaneenwyk@gmail.com"
   },
   "repository": {
@@ -32,7 +32,7 @@
     "themes/base"
   ],
   "scripts": {
-    "build": "yarn build:hugo && yarn build:server && yarn build:theme",
+    "build": "yarn build:theme && yarn build:hugo && yarn build:server",
     "build:hugo": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic --gc --logLevel=debug",
     "build:pretty": "prettier --config ./prettier.config.mjs --write \"**/*\"",
     "build:server": "yarn workspace @joelvaneenwyk/tools build:compile",
@@ -46,10 +46,10 @@
     "start": "yarn workspace @joelvaneenwyk/server start",
     "start-dev": "yarn typecheck && yarn start",
     "test": "yarn typecheck && yarn build:server && node dist/server/server.cjs --test",
-    "typecheck": "tsc --noEmit -p src/server && tsc --noEmit -p src/tools",
+    "typecheck": "yarn workspace @joelvaneenwyk/server typecheck && yarn workspace @joelvaneenwyk/tools typecheck",
     "audit": "yarn npm audit --all --recursive",
     "upgrade": "yarn up -R \"*\" \"@*/*\"",
-    "watch": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic"
+    "watch": "hugo server"
   },
   "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
   "engines": {
@@ -70,7 +70,7 @@
     "prettier-plugin-packagejson": "3.1.0",
     "prettier-plugin-sh": "0.20.2",
     "prettier-plugin-toml": "4.1.0",
-    "typescript": "7.1.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "8.77.0"
   }
 }

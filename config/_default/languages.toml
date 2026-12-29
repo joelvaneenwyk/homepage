@@ -1,15 +1,56 @@
+[en]
+weight = 1
+locale = "en-US"
+label = "English"
+hasCJKLanguage = false
+pagination.pagerSize = 12
+copyright = "This work is licensed under an MIT License."
+
 [en.params]
 description = "Joel Van Eenwyk is a software engineer in Portland, Oregon, focused on developer tools and real-time physics. Previously at Microsoft and Havok."
 keywords = ["Joel Van Eenwyk", "developer tools", "real-time physics", "Havok"]
 
+[en.params.app]
+title = "Joel Van Eenwyk"
+noFavicon = false
+svgFavicon = "favicon.svg"
+themeColor = "#ffffff"
+iconColor = "#5bbad5"
+tileColor = "#da532c"
+
+[en.params.search]
+enable = true
+type = "lunr"
+contentLength = 4000
+placeholder = ""
+maxResultLength = 10
+snippetLength = 30
+highlightTag = "em"
+absoluteURL = false
+
+[en.params.home]
+rss = 10
+
 [en.params.home.profile]
+enable = true
+gravatarEmail = ""
+avatarURL = "images/avatar.jpg"
 title = "Joel Van Eenwyk"
 subtitle = "I’m a software engineer in Portland, Oregon. I build developer tools and work on real-time physics. Previously at Microsoft and Havok."
+typeit = false
+social = true
+disclaimer = ""
 
 [en.params.home.posts]
 enable = false
+pagination.pagerSize = 6
 
 [en.params.social]
+GitHub = "joelvaneenwyk"
+Linkedin = "joelvaneenwyk"
+Twitter = "joelvaneenwyk"
+Instagram = "jvaneenwyk"
+Email = "joel.vaneenwyk@gmail.com"
 MobyGames = false
 RSS = { url = "index.xml" }
 

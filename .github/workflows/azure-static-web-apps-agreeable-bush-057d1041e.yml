@@ -69,24 +69,16 @@ jobs:
           tar -xzf dart-sass.tar.gz
           echo "$RUNNER_TEMP/dart-sass" >> "$GITHUB_PATH"
 
-      # Keep the production URL in hugo.toml. Check it independently here.
-      - name: Build and verify the custom domain
-        run: |
-          hugo --cleanDestinationDir --destination dist/www
-          python3 scripts/check-site.py dist/www https://joelvaneenwyk.com/
+      - name: Build and verify the custom domain and GitHub Pages mirror
+        env:
+          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 scripts/check-site.py --build --pages-url "$PAGES_URL"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: website
           path: dist/www/
           if-no-files-found: error
-
-      - name: Build and verify the GitHub Pages mirror
-        env:
-          PAGES_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
-        run: |
-          hugo --cleanDestinationDir --destination dist/pages --baseURL "$PAGES_URL"
-          python3 scripts/check-site.py dist/pages "$PAGES_URL"
 
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
@@ -106,7 +98,7 @@ jobs:
           path: dist/www
 
       # Publish the verified bytes. Another build could invalidate Hugo's SRI.
-      - uses: Azure/static-web-apps-deploy@4d27395796ac319302594769cfe812bd207490b1 # v1 branch
+      - uses: Azure/static-web-apps-deploy@1a947af9992250f3bc2e68ad0754c0b0c11566c9 # v1 branch
         with:
           azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN_AGREEABLE_BUSH_057D1041E }}
           action: upload

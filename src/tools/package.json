@@ -14,7 +14,8 @@
   "scripts": {
     "build": "yarn build:compile && yarn build:beautify",
     "build:beautify": "tsx ./beautify.ts",
-    "build:compile": "tsx ./build.ts"
+    "build:compile": "tsx ./build.ts",
+    "typecheck": "tsc --version && tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
