@@ -1,7 +1,7 @@
 #
 # Joel Van Eenwyk homepage configuration
 #
-# cspell:ignore changeFreq, pasdmwalpk, noFollow, noOpener, fontAwesome, mhchem, SVZQ, noReffer
+# cspell:ignore changeFreq, noFollow, noOpener, fontAwesome, mhchem, SVZQ, noReffer
 #
 
 baseURL = "https://joelvaneenwyk.com/"
@@ -14,9 +14,6 @@ enableRobotsTXT = true
 enableGitInfo = true
 canonifyURLs = false
 relativeURLs = false
-
-# Enable KaTeX (https://katex.org/) globally
-math = true
 
 [author]
 name = "Joel Van Eenwyk"
@@ -42,9 +39,9 @@ priority = 0.5
 posts = ":filename"
 
 # Privacy config (https://gohugo.io/about/hugo-and-gdpr/)
-[privacy]
+[privacy.x]
+enableDNT = true
 
-# ...
 [privacy.youtube]
 privacyEnhanced = true
 
@@ -72,167 +69,10 @@ series = "series"
 tag = "tags"
 category = "categories"
 
-[languages]
-
-[languages.en]
-weight = 1
-# language code
-locale = "en-US"
-# language name
-label = "English"
-# whether to include Chinese/Japanese/Korean
-hasCJKLanguage = false
-# default amount of posts in each pages
-pagination.pagerSize = 12
-# copyright description used only for seo schema
-copyright = "This work is licensed under an MIT License."
-
-# Menu config
-[languages.en.menu]
-
-[[languages.en.menu.main]]
-identifier = "posts"
-# you can add extra information before the name (HTML format is supported), such as icons
-pre = ""
-# you can add extra information after the name (HTML format is supported), such as icons
-post = ""
-name = "Posts"
-url = "/posts/"
-# title will be shown when you hover on this menu link.
-title = ""
-weight = 1
-
-[[languages.en.menu.main]]
-identifier = "tags"
-pre = ""
-post = ""
-name = "Tags"
-url = "/tags/"
-title = ""
-weight = 2
-
-[[languages.en.menu.main]]
-identifier = "categories"
-pre = ""
-post = ""
-name = "Categories"
-url = "/categories/"
-title = ""
-weight = 3
-
-[[languages.en.menu.main]]
-identifier = "documentation"
-pre = ""
-post = ""
-name = "Docs"
-url = "/categories/documentation/"
-title = ""
-weight = 4
-
-[[languages.en.menu.main]]
-identifier = "about"
-pre = ""
-post = ""
-name = "About"
-url = "/about/"
-title = ""
-weight = 5
-
-[[languages.en.menu.main]]
-identifier = "github"
-pre = "<i class='fab fa-github fa-fw'></i>"
-post = ""
-name = ""
-url = "https://github.com/joelvaneenwyk/homepage"
-title = "GitHub"
-weight = 6
-
-[languages.en.params]
-# site description
-description = "About Joel Van Eenwyk"
-# site keywords
-keywords = ["programmer", "jvaneenwyk", "van eenwyk", "joel van eenwyk", "bingo", "vfx journal", "vfx", "houdini", "haskell"]
-
-# App icon config
-[languages.en.params.app]
-# optional site title override for the app when added to an iOS home screen or Android launcher
-title = "Joel Van Eenwyk"
-# whether to omit favicon resource links
-noFavicon = false
-# modern SVG favicon to use in place of older style .png and .ico files
-svgFavicon = "/favicon.svg"
-# Android browser theme color
-themeColor = "#ffffff"
-# Safari mask icon color
-iconColor = "#5bbad5"
-# Windows v8-10 tile color
-tileColor = "#da532c"
-
-# Search config
-[languages.en.params.search]
-enable = true
-# type of search engine ("lunr", "algolia")
-type = "lunr"
-# max index length of the chunked content
-contentLength = 4000
-# placeholder of the search bar
-placeholder = ""
-# max number of results length
-maxResultLength = 10
-# snippet length of the result
-snippetLength = 30
-# HTML tag name of the highlight part in results
-highlightTag = "em"
-# whether to use the absolute URL based on the baseURL in search index
-absoluteURL = false
-
-[languages.en.params.search.algolia]
-index = "index.en"
-appID = "PASDMWALPK"
-searchKey = ""
-
-# Home page config
-[languages.en.params.home]
-# amount of RSS pages
-rss = 10
-
-# Home page profile
-[languages.en.params.home.profile]
-enable = true
-# Gravatar Email for preferred avatar in home page
-gravatarEmail = ""
-# URL of avatar shown in home page
-avatarURL = "images/avatar.jpg"
-# title shown in home page (HTML format is supported)
-title = ""
-# subtitle shown in home page
-subtitle = "Programmer, explorer, and life enthusiast. Work for Microsoft and previously worked in games and part of Havok middleware team. Views expressed here are my own."
-# whether to use typeit animation for subtitle
-typeit = false
-# whether to show social links
-social = true
-# disclaimer (HTML format is supported)
-disclaimer = ""
-
-# Home page posts
-[languages.en.params.home.posts]
-enable = true
-# special amount of posts in each home posts page
-pagination.pagerSize = 6
-
-# Social config in home page
-[languages.en.params.social]
-GitHub = "joelvaneenwyk"
-Linkedin = "joelvaneenwyk"
-Twitter = "joelvaneenwyk"
-Instagram = "jvaneenwyk"
-Email = "joel.vaneenwyk@gmail.com"
-MobyGames = "developer/sheet/view/developerId,231132"
-RSS = true
+# Profile, menu and language settings live in config/_default/languages.toml.
 
 [params]
 author = { name = "Joel Van Eenwyk" }
-description = "A simple monospaced resume theme for Hugo."
 staticDir = 'static'
 favicon = "images/favicon.ico"                             # path to a .ico to use as favicon
 # LoveIt theme version
@@ -405,7 +245,7 @@ images = []
 # Publisher info
 [params.page.seo.publisher]
 name = "Joel Van Eenwyk"
-logoUrl = "images/avatar.png"
+logoUrl = "images/logo.png"
 
 # TypeIt config
 [params.typeit]
@@ -435,14 +275,7 @@ thumbnailUrl = ""
 
 # Analytics config
 [params.analytics]
-enable = true
-
-# Google Analytics
-[params.analytics.google]
-enable = true
-id = "UA-63489189-1"
-# whether to anonymize IP
-anonymizeIP = true
+enable = false
 
 # Cookie consent config
 [params.cookieconsent]
@@ -456,12 +289,8 @@ link = ""
 
 # CDN config for third-party library files
 [params.cdn]
-# CDN data file name, disabled by default
-# ("jsdelivr.yml")
-# located in "themes/LoveIt/assets/data/cdn/" directory
-# you can store your own data files in the same path under your project:
-# "assets/data/cdn/"
-data = "jsdelivr.yml"
+# Use the local libraries under themes/base/assets/lib.
+data = ""
 
 # Compatibility config
 [params.compatibility]
