@@ -38,7 +38,7 @@ def check_site(browser, directory, base):
 
     page.goto(base)
     page.locator("#search-toggle-desktop").click()
-    page.get_by_role("textbox", name="Search this site").fill("Emscripten")
+    page.get_by_role("combobox", name="Search this site").fill("Emscripten")
     page.locator(".suggestion-title").filter(has_text="Emscripten").first.click()
     expect(page).to_have_url(base + "2017-emscripten/")
     expect(page.get_by_role("heading", level=1)).to_contain_text("Emscripten")
@@ -59,7 +59,7 @@ def check_site(browser, directory, base):
     expect(docs).to_be_hidden()
 
     menu.click()
-    page.get_by_role("textbox", name="Search this site").fill("Emscripten")
+    page.get_by_role("combobox", name="Search this site").fill("Emscripten")
     expect(page.locator("#search-dropdown-mobile .suggestion-title").first).to_be_visible()
     page.locator("#search-cancel-mobile").click()
     expect(menu).to_have_attribute("aria-expanded", "false")
