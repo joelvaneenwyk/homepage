@@ -1,18 +1,29 @@
 {
-  // See https://go.microsoft.com/fwlink/?LinkId=733558
-  // for the documentation about the tasks.json format
   "version": "2.0.0",
-  "command": "grunt",
   "tasks": [
     {
-      "label": "build",
-      "command": "node",
-      "args": ["build"],
-      "group": {
-        "kind": "build",
-        "isDefault": true
-      },
-      "isBackground": false
+      "label": "Preview site",
+      "type": "process",
+      "command": "hugo",
+      "args": ["server"],
+      "problemMatcher": []
+    },
+    {
+      "label": "Build site",
+      "type": "process",
+      "command": "hugo",
+      "args": ["--cleanDestinationDir"],
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build and verify both sites",
+      "type": "process",
+      "command": "python3",
+      "windows": { "command": "python" },
+      "args": ["scripts/check-site.py", "--build"],
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
     }
   ]
 }

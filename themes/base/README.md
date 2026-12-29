@@ -122,11 +122,7 @@ I hope you will LoveIt ❤️!
 
 ## [Documentation](https://hugoloveit.com/categories/documentation/)
 
-Build Documentation Locally:
-
-```bash
-hugo server --source=exampleSite
-```
+Run `hugo server` from the repository root to [preview this site](../../README.md#local-preview).
 
 ## Multilingual and i18n
 

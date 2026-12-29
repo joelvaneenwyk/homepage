@@ -1,7 +1,3 @@
-// prettier.config.js, .prettierrc.js, prettier.config.mjs, or .prettierrc.mjs
-
-// .vscode/ *.json themes/base/.babelrc hugo.toml src/bin/*.sh
-
 import plugin_xml from '@prettier/plugin-xml';
 import plugin_organize_import from 'prettier-plugin-organize-imports';
 import plugin_package_json from 'prettier-plugin-packagejson';
@@ -42,7 +38,7 @@ const config = {
       }
     },
     {
-      files: ['Procfile', '**/*.yml', '**/*.yaml'],
+      files: ['**/*.yml', '**/*.yaml'],
       options: {
         parser: 'yaml'
       }

@@ -64,7 +64,7 @@ comments widget are outside this lockfile.
   default branch after merging because PR results alone cannot establish the
   final repository alert counts.
 
-See [local build instructions](../../README.md#build-and-run) and the
+See [local build instructions](../../README.md#build-and-verify) and the
 [workflow history](https://github.com/joelvaneenwyk/homepage/actions) for
 reproduction and release results.
 

@@ -35,16 +35,21 @@ Open [localhost:1313](http://localhost:1313/) to preview changes.
 
 ## Build and verify
 
-Run the [site checks](scripts/check-site.py) with Python 3 for both destinations.
-The script verifies canonical links, local assets, the sitemap, search and RSS feeds.
+With Python 3.9 or later, build and [check both sites](scripts/check-site.py)
+using the same command as GitHub Actions. This step needs Hugo Extended and
+Dart Sass. No Node installation is needed for content or style changes.
 
 ```sh
-hugo --cleanDestinationDir --destination dist/www
-python3 scripts/check-site.py dist/www https://joelvaneenwyk.com/
-
-hugo --cleanDestinationDir --destination dist/pages --baseURL https://joelvaneenwyk.github.io/homepage/
-python3 scripts/check-site.py dist/pages https://joelvaneenwyk.github.io/homepage/
+python3 scripts/check-site.py --build
 ```
+
+On Windows, use `python` in place of `python3`. The command rebuilds
+`dist/www` and `dist/pages` and checks links, scripts, styles, metadata,
+drafts, the sitemap, search and RSS. To check existing production output
+without rebuilding, omit `--build`.
+
+If you use [Task](https://taskfile.dev/), run `task preview`, `task build` or
+`task check`. The same actions are available in VS Code under **Tasks: Run Task**.
 
 ### Development tools
 
