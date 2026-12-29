@@ -2,14 +2,17 @@
 title: "Web Programming for Console Developers"
 date: 2016-08-20
 lastmod: 2022-11-10
-description: "Introduction to how the website is setup."
+description: "A C++ developer’s notes on building and deploying this site with Node.js, Grunt and Heroku in 2016."
 tags: ["News", "Programming", "JavaScript", "Docs"]
-categories: ["Documentation"]
+categories: ["Development Notes"]
 ---
+
+> **Archive note · August 2016**
+> This article describes an earlier version of the site. The [current build instructions](https://github.com/joelvaneenwyk/homepage#local-preview) cover Hugo and the static deployment workflow.
 
 As a C++ programmer by profession, every few years I look into the web and scoff at it. The tools are usually nowhere near the robustness I'm used to and the level of control I have is just not the same. As a type-safe programmer, Javascript upsets me and the likes of jQuery scare me.
 
-But over time I've come to realize that this is in great part due to my fear of the unknown. Yes, there are parts of web programming that are truly terrible (See [NPM left-pad Chaos](http://www.theregister.co.uk/2016/03/23/npm_left_pad_chaos/)), but it's really coming around at least from my perspective. TypeScript and CoffeeScript exist for those of us that like some degree of type safety. NodeJS for Visual Studio is great and debugging works beautifully. And we have tools like Grunt which provide a 'compile' step for for code cleanup, validation, image optimization and much more.
+But over time I've come to realize that this is in great part due to my fear of the unknown. Yes, there are parts of web programming that are truly terrible (See [NPM left-pad Chaos](http://www.theregister.co.uk/2016/03/23/npm_left_pad_chaos/)), but it's really coming around at least from my perspective. TypeScript and CoffeeScript exist for those of us that like some degree of type safety. NodeJS for Visual Studio is great and debugging works beautifully. And we have tools like Grunt which provide a 'compile' step for code cleanup, validation, image optimization and much more.
 
 ## Pillars
 
@@ -61,8 +64,6 @@ To deploy, you simply connect it to your GitHub account which allows for private
 * `package.json`
   * This is used by npm to store information about the package. Here you define dependencies, basic information like username and email, and so on.
 
-Once you have these defined and a basic NodeJS server
-
 ## Postgres
 
 Heroku also has postgres support directly which can be very handy and easy to use connection using pgAdmin III. Details on connecting [using NodeJS][10]:
@@ -70,10 +71,6 @@ Heroku also has postgres support directly which can be very handy and easy to us
 * [Connecting in NodeJS](https://devcenter.heroku.com/articles/heroku-postgresql#connecting-in-node-js)
 
 Also some details on [Connecting to Postgres](https://devcenter.heroku.com/articles/connecting-to-heroku-postgres-databases-from-outside-of-heroku)
-
-You can get all the details about the server from the stats page in my case something like this:
-
-* <https://postgres.heroku.com/databases/jvaneenwyk-database>
 
 I ran into the following:
 
@@ -112,7 +109,5 @@ There are innumerable other technologies I looked at while implementing my websi
 For live editing you have StackEdit and Prose.io and numerous others which all seem pretty great, but honestly if you're using GitHub then you can use your favorite desktop app like Sublime in my case.
 
 [CloudPipes](https://www.quickbase.com/cloudpipes-announcement) is another that caught my eye, but spending money to visually program automated interactions with the world seems a bit strange to me.
-
-## Resources
 
 [10]: http://mherman.org/blog/2015/02/12/postgresql-and-nodejs/ "Useful NodeJS and Postgres Tutorial"
