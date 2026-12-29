@@ -1,59 +1,65 @@
 # Joel Van Eenwyk
 
-These are the pages and source for [joelvaneenwyk.github.io](https://joelvaneenwyk.github.io/).
+[joelvaneenwyk.com](https://joelvaneenwyk.com/) is a collection of software
+projects, talks and engineering notes on developer tools and real-time physics.
 
-[![Code Climate](https://codeclimate.com/github/joelvaneenwyk/homepage/badges/gpa.svg)](https://codeclimate.com/github/joelvaneenwyk/homepage)
+[About](https://joelvaneenwyk.com/about/) · [Posts](https://joelvaneenwyk.com/posts/) · [Docs](https://joelvaneenwyk.com/categories/documentation/)
 
-This is the source code for the homepage of Joel Van Eenwyk (<https://www.joelvaneenwyk.com>). Going open source was not my original plan for this, but there are a lot of benefits to doing this. Perhaps my favorite reason being continuous integration (CI) support for free if hosted on a public repository.
+## Publishing
 
-The staging branch is also deployed automatically to Heroku at [jvaneenwyk.HerokuApp.com](http://jvaneenwyk.herokuapp.com/).
+Hugo builds the site with the [local theme](themes/base). Pull requests run
+checks for both the custom domain and the [GitHub Pages mirror](https://joelvaneenwyk.github.io/homepage/).
 
-![Joel Van Eenwyk](./static/images/jve_stamp.png)
+On a push to `main`, [GitHub Actions](.github/workflows/azure-static-web-apps-agreeable-bush-057d1041e.yml) publishes the verified builds
+to Azure Static Web Apps and GitHub Pages after the build and dependency checks pass.
 
-## Structure
+## Editing the site
 
-- 📁 `content` - Markdown files and the text content of the site.
-- 📁 `static` - Assets not intended to change e.g., stylesheets, images,
-  etc.
+- **Home** — Edit the [profile and navigation](config/_default/languages.toml) or [featured projects](content/_index.md).
+- **About** — Update [experience, talks and credits](content/about/index.md).
+- **Posts** — Add Markdown under [content/posts](content/posts/). The [recent posts list](layouts/shortcodes/recent-posts.html) updates automatically.
+- **Docs** — See the [incident report](content/when-www-stopped-working/index.en.md) for an example of a standalone page.
+- **Design** — Edit [site styles](assets/css/_custom.scss) and keep images and other static files in [static](static/).
 
-## Principles and Guidelines
+## Local preview
 
-Based on the previous version of this site, there were a lot of learnings. The primary take-away is that the previous site was too complicated. This was especially apparent when trying to go back and revise/update it. This is in part poor documentation but also just relying on unreliable technology. Unfortunately, in the world of the web this is hard to avoid -- it moves at an incredible pace and technology you choose **will** get deprecated and replaced by something that may or may not be production ready.
+Install [Hugo Extended](https://gohugo.io/installation/) and [Dart Sass](https://sass-lang.com/install/)
+on your PATH. The deployment workflow uses Hugo 0.173.2 and Dart Sass 2.3.0.
+Start the preview server from the repository root.
 
-1. Use only statically typed languages i.e., no JavaScript
-2. Everything in the project must be linted
-3. CI must be enabled from the start
-4. Architecture must be well documented
+```sh
+hugo server
+```
 
-**Keep it simple.**
+Open [localhost:1313](http://localhost:1313/) to preview changes.
 
-## Build and Run
+## Build and verify
 
-For a local preview, install [Hugo Extended](https://gohugo.io/installation/) and
-[Dart Sass](https://sass-lang.com/install/) on your PATH. CI uses Hugo 0.173.2
-and Dart Sass 2.3.0. Run `hugo server` from the repository root.
-
-To check the production build, use Python 3 and run the following commands.
+Run the [site checks](scripts/check-site.py) with Python 3 for both destinations.
+The script verifies canonical links, local assets, the sitemap, search and RSS feeds.
 
 ```sh
 hugo --cleanDestinationDir --destination dist/www
-python scripts/check-site.py dist/www https://joelvaneenwyk.com/
+python3 scripts/check-site.py dist/www https://joelvaneenwyk.com/
+
+hugo --cleanDestinationDir --destination dist/pages --baseURL https://joelvaneenwyk.github.io/homepage/
+python3 scripts/check-site.py dist/pages https://joelvaneenwyk.github.io/homepage/
 ```
 
-The developer tools use Node.js 26 and [Corepack](https://github.com/nodejs/corepack)
-to run the Yarn version pinned in `package.json`. Run these checks from the root.
+### Development tools
+
+Use Node.js 26 and [Corepack](https://github.com/nodejs/corepack) to run the
+Yarn version pinned in [package.json](package.json).
 
 ```sh
 corepack yarn install --immutable --mode=skip-build
 corepack yarn npm audit --all --recursive
 corepack yarn workspace loveit-src check-assets
+corepack yarn workspace loveit-src build-typeit
+git diff --exit-code -- themes/base/assets/lib/typeit/index.umd.js
 corepack yarn lint
 corepack yarn test
 ```
 
 See the [dependency update report](docs/reports/2026-12-28-dependency-security.md)
-for the update decisions and verification steps.
-
-## Resources
-
-- 🔒 [jvaneenwyk | Heroku](https://dashboard.heroku.com/apps/jvaneenwyk)
+for the reasoning behind the pinned versions.
