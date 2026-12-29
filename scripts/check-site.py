@@ -29,12 +29,22 @@ class Page(HTMLParser):
         self.assets = []
         self.social = {}
         self.links = []
+        self.menu = []
+        self.images = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         rel = (attrs.get("rel") or "").lower().split()
         if tag == "a" and attrs.get("href"):
             self.links.append(attrs["href"])
+            if "menu-item" in (attrs.get("class") or "").split():
+                self.menu.append(attrs["href"])
+        if tag == "img":
+            self.images.extend(attrs[key] for key in ("src", "data-src") if key in attrs)
+        if "data-svg-src" in attrs:
+            self.images.append(attrs["data-svg-src"])
+        if tag == "link" and {"icon", "apple-touch-icon", "mask-icon"}.intersection(rel):
+            self.images.append(attrs.get("href"))
         if tag == "meta":
             self.social[attrs.get("property") or attrs.get("name")] = attrs.get("content")
         if tag == "link" and "canonical" in rel:
@@ -114,6 +124,20 @@ def check(root, base):
                 if not local(page.social.get(name)).is_file():
                     raise ValueError(f"Missing {name} in {path}")
         location = urljoin(base, path.relative_to(root).as_posix())
+        resources = page.images.copy()
+        if path == root / "index.html":
+            if not page.menu:
+                raise ValueError("Homepage navigation is empty")
+            resources.extend(page.menu)
+        for src in resources:
+            if not src:
+                raise ValueError(f"Empty image or menu URL in {path}")
+            url = urljoin(location, src)
+            parsed = urlsplit(url)
+            if parsed.scheme not in ("http", "https") or parsed.netloc != urlsplit(base).netloc:
+                continue
+            if not local(url).is_file():
+                raise ValueError(f"Missing image or menu target in {path}: {src}")
         for src, expected in page.assets:
             if not src:
                 raise ValueError(f"Missing asset URL in {path}")
