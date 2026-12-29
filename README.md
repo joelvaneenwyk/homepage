@@ -56,6 +56,10 @@ If you use [Task](https://taskfile.dev/), run `task preview`, `task build` or
 Use Node.js 26 and [Corepack](https://github.com/nodejs/corepack) to run the
 Yarn version pinned in [package.json](package.json).
 
+The server and tools workspaces use TypeScript 7. The root keeps TypeScript 6
+for ESLint and editor plugins that need its compiler API. Run
+`corepack yarn typecheck` to check both workspaces with their own compilers.
+
 ```sh
 corepack yarn install --immutable --mode=skip-build
 corepack yarn npm audit --all --recursive

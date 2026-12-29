@@ -46,7 +46,7 @@
     "start": "yarn workspace @joelvaneenwyk/server start",
     "start-dev": "yarn typecheck && yarn start",
     "test": "yarn typecheck && yarn build:server && node dist/server/server.cjs --test",
-    "typecheck": "tsc --noEmit -p src/server && tsc --noEmit -p src/tools",
+    "typecheck": "yarn workspace @joelvaneenwyk/server typecheck && yarn workspace @joelvaneenwyk/tools typecheck",
     "audit": "yarn npm audit --all --recursive",
     "upgrade": "yarn up -R \"*\" \"@*/*\"",
     "watch": "hugo server"
