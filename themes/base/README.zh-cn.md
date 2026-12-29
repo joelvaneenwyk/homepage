@@ -117,11 +117,7 @@
 
 ## [文档](https://hugoloveit.com/zh-cn/categories/documentation/)
 
-在本地构建文档:
-
-```bash
-hugo server --source=exampleSite
-```
+在仓库根目录运行 `hugo server`，即可[在本地预览本站](../../README.md#local-preview)。
 
 ## 多语言和国际化
 
