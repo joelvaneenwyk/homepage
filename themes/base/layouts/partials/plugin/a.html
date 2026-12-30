@@ -1,5 +1,9 @@
-{{- $rel := "" -}}
-<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if (urls.Parse .Destination).Host | or .Newtab }}{{ $rel = "noopener noreffer " }} target="_blank"{{ end }} rel="{{ $rel }}{{ with .Rel }}{{ . }}{{ end }}"{{ with .Class }} class="{{ . }}"{{ end }}>
+{{- $newTab := or (urls.Parse .Destination).Host .Newtab -}}
+{{- $rel := .Rel | default "" -}}
+{{- if $newTab -}}
+    {{- $rel = strings.TrimSpace (printf "noopener noreferrer %s" $rel) -}}
+{{- end -}}
+<a href="{{ .Destination | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $newTab }} target="_blank"{{ end }}{{ with $rel }} rel="{{ . }}"{{ end }}{{ with .Class }} class="{{ . }}"{{ end }}>
     {{- with .Icon -}}
         {{- partial "plugin/icon.html" . -}}
     {{- end -}}

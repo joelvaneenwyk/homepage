@@ -36,12 +36,26 @@ def check_site(browser, directory, base):
     page.set_default_timeout(5000)
     page.route("**/*", lambda route: serve_build(route, root, base))
 
+    # Keep the discussion service offline, including during the opt-in test.
+    embeds = []
+    page.on("request", lambda request: embeds.append(request.url)
+            if urlsplit(request.url).hostname == "joelvaneenwyk.disqus.com" else None)
     page.goto(base)
     page.locator("#search-toggle-desktop").click()
     page.get_by_role("combobox", name="Search this site").fill("Emscripten")
     page.locator(".suggestion-title").filter(has_text="Emscripten").first.click()
     expect(page).to_have_url(base + "2017-emscripten/")
     expect(page.get_by_role("heading", level=1)).to_contain_text("Emscripten")
+
+    load_comments = page.get_by_role("button", name="Load comments")
+    expect(load_comments).to_be_visible()
+    if embeds:
+        raise AssertionError("Disqus loaded before the reader opted in")
+    load_comments.click()
+    expect(page.locator("#comments-status")).to_contain_text("could not load")
+    expect(load_comments).to_be_enabled()
+    if embeds != ["https://joelvaneenwyk.disqus.com/embed.js"]:
+        raise AssertionError(f"Unexpected Disqus requests: {embeds}")
 
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(base)

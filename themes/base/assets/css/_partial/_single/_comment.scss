@@ -1,5 +1,15 @@
 #comments {
-  padding: 8rem 0 2rem;
+  padding: 2rem 0;
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: .25rem;
+    padding: .6rem 1rem;
+    cursor: pointer;
+  }
 
   .vemoji {
     max-width: 1.5em;

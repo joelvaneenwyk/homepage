@@ -12,6 +12,6 @@ Finally got Evergrey's album The Inner Circle...it rocks! Highly recommend it, s
 
 And here's an image I sketched a few minutes ago:
 
-[![](http://www.vfxjournal.net/blog/uploaded_images/caricature-744970.jpg)](http://www.vfxjournal.net/blog/uploaded_images/caricature-748262.jpg)
+*Archive note — The original sketch was hosted on another site and is omitted here.*
 
 Yeah...scary. :)

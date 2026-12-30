@@ -8,12 +8,12 @@
         {{- /* Disqus Comment System */ -}}
         {{- $disqus := $comment.disqus | default dict -}}
         {{- if $disqus.enable -}}
+            <p id="comments-status" role="status">Loading comments connects to Disqus, which may set cookies.</p>
+            <button type="button" id="load-comments" hidden aria-describedby="comments-status"
+                    data-src="https://{{ $disqus.shortname }}.disqus.com/embed.js">Load comments</button>
+            <noscript>Enable JavaScript to load comments.</noscript>
             <div id="disqus_thread" class="comment"></div>
-            {{- $source := printf "https://%v.disqus.com/embed.js" $disqus.shortname -}}
-            {{- dict "Source" $source "Defer" true | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
-            <noscript>
-                Please enable JavaScript to view the comments powered by <a href="https://disqus.com/?ref_noscript">Disqus</a>.
-            </noscript>
+            {{- dict "Source" "js/comments.js" "Defer" true "Minify" true "Fingerprint" $fingerprint | dict "Scratch" .Scratch "Data" | partial "scratch/script.html" -}}
         {{- end -}}
 
         {{- /* Gitalk Comment System */ -}}
