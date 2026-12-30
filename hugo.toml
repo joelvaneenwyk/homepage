@@ -1,7 +1,7 @@
 #
 # Joel Van Eenwyk homepage configuration
 #
-# cspell:ignore changeFreq, noFollow, noOpener, fontAwesome, mhchem, SVZQ, noReffer
+# cspell:ignore changeFreq, noFollow, noOpener, fontAwesome, mhchem, SVZQ
 #
 
 baseURL = "https://joelvaneenwyk.com/"
@@ -122,7 +122,7 @@ author = true
 # site creation time
 since = 2021
 # license info (HTML format is supported)
-license = '<a rel="license external nofollow noopener noreffer" href="https://opensource.org/licenses/MIT/" target="_blank">MIT License</a>'
+license = '<a rel="license external nofollow noopener noreferrer" href="https://opensource.org/licenses/MIT/" target="_blank">MIT License</a>'
 
 # Section (all posts) page config
 [params.section]

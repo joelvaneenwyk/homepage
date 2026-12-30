@@ -8,7 +8,7 @@ Today my goal was to get zip files supported in the engine so that I could store
 
 Also did a bit of web design today. I'm trying to find a good layout for my website, which takes some thought. Need a logo as well, so I played with a few ideas on that. Here was one of my ideas:
 
-[![](http://www.vfxjournal.net/VFXJournal_Title.jpg)](http://www.vfxjournal.net/VFXJournal_Title.jpg)
+*Archive note — The original logo was hosted on another site and is omitted here.*
 
 Any thoughts? Would love to hear some comments on it.
 
