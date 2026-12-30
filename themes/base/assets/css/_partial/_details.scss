@@ -1,3 +1,6 @@
+@use "../override" as *;
+@use "../_mixin/index" as *;
+
 .details {
   .details-summary {
     &:hover {

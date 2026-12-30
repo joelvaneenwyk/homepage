@@ -1,3 +1,5 @@
+@use "../override" as *;
+
 @mixin link($light, $dark) {
   a, a::before, a::after {
     text-decoration: none;

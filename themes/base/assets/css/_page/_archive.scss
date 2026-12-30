@@ -1,3 +1,6 @@
+@use "../_partial/_archive/terms";
+@use "../_partial/_archive/tags";
+
 .archive {
   .single-title {
     font-size: 1.5rem;
@@ -10,6 +13,6 @@
     margin: 1.5rem 0 1rem;
   }
 
-  @import "../_partial/_archive/terms";
-  @import "../_partial/_archive/tags";
+  @include terms.styles;
+  @include tags.styles;
 }

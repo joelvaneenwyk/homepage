@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "../override" as *;
+@use "../_mixin/index" as *;
+
 .skip-link {
   position: fixed;
   z-index: 250;
@@ -475,18 +479,20 @@ header :focus-visible {
 
         em {
           font-style: normal;
+          color: $global-font-color;
           background-color: $selection-color;
 
           [theme=dark] & {
+            color: $global-link-hover-color-dark;
             background-color: $selection-color-dark;
           }
         }
 
         &.cursor {
-          background: darken($code-background-color, 5%);
+          background: color.adjust($code-background-color, $lightness: -5%);
 
           [theme=dark] & {
-            background: lighten($code-background-color-dark, 5%);
+            background: color.adjust($code-background-color-dark, $lightness: 5%);
           }
         }
 
@@ -515,7 +521,7 @@ header :focus-visible {
       font-size: .8rem;
       color: $global-font-secondary-color;
 
-      [theme=dark] {
+      [theme=dark] & {
         color: $global-font-secondary-color-dark;
       }
 

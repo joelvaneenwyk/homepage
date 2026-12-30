@@ -1,20 +1,19 @@
 @use "sass:map";
 
-// ==============================
-// Override variables
-// ==============================
-
-// Keep the existing palette readable on white and dark backgrounds.
-$global-font-secondary-color: #595e68;
-$global-font-secondary-color-dark: #b6b8c2;
-$single-link-color: #176687;
-$single-link-color-dark: #86cce9;
-$global-link-hover-color: #176687;
+// Apply the site palette before any component loads the theme variables.
+@forward "variables" hide $code-highlight-color-map, $code-highlight-color-map-dark with (
+  $global-font-secondary-color: #595e68,
+  $global-font-secondary-color-dark: #b6b8c2,
+  $single-link-color: #176687,
+  $single-link-color-dark: #86cce9,
+  $global-link-hover-color: #176687,
+  $code-color: #b42318,
+  $code-info-color: #565962,
+);
+@use "variables";
 
 // Preserve the light theme's syntax colors with readable contrast on #f5f5f5.
-$code-color: #b42318;
-$code-info-color: #565962;
-$code-highlight-color-map: map.merge($code-highlight-color-map, (
+$code-highlight-color-map: map.merge(variables.$code-highlight-color-map, (
   "p": #595e68,
   "w": #595e68,
   "nt": #185bc1,
@@ -25,7 +24,7 @@ $code-highlight-color-map: map.merge($code-highlight-color-map, (
   "sd": #177031,
   "o": #915000,
 ));
-$code-highlight-color-map-dark: map.merge($code-highlight-color-map-dark, (
+$code-highlight-color-map-dark: map.merge(variables.$code-highlight-color-map-dark, (
   "l": #46bcb2,
   "ld": #46bcb2,
 ));

@@ -141,6 +141,17 @@ def check_robots(root, base):
             raise ValueError(f"Missing restriction for {agent} in robots.txt")
 
 
+def check_theme_css(root):
+    # Sass can emit removed color functions verbatim. Browsers drop those declarations.
+    for path in (root / "css").glob("style.*.css"):
+        css = path.read_text(encoding="utf-8")
+        # Ignore comments and quoted content, including examples of Sass syntax.
+        css = re.sub(r"""/\*.*?\*/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'""", "", css, flags=re.S)
+        match = re.search(r"(?<![\w-])(?:darken|lighten|opacify)\(|:\s*\$[\w-]+\s*[;}]", css)
+        if match:
+            raise ValueError(f"Uncompiled Sass in {path}: {match.group()}")
+
+
 def check(root, base):
     def local(url):
         if not url or not url.startswith(base):
@@ -226,6 +237,7 @@ def check(root, base):
             raise ValueError(f"Missing page or wrong canonical: {url}")
 
     check_robots(root, base)
+    check_theme_css(root)
 
     feed = ET.parse(root / "index.xml")
     items = feed.findall("channel/item")

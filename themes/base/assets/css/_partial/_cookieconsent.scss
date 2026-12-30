@@ -1,3 +1,5 @@
+@use "../override" as *;
+
 .cc-window.cc-banner {
   .cc-btn {
     color: $global-font-color;
