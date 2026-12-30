@@ -35,11 +35,24 @@ class Page(HTMLParser):
         self.links = []
         self.menu = []
         self.images = []
+        self.in_recent = False
+        self.recent_links = []
+        self.recent_dates = []
+
+    def handle_endtag(self, tag):
+        if tag == "ul":
+            self.in_recent = False
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         rel = (attrs.get("rel") or "").lower().split()
+        if tag == "ul" and "recent-posts" in (attrs.get("class") or "").split():
+            self.in_recent = True
+        if self.in_recent and tag == "time" and attrs.get("datetime"):
+            self.recent_dates.append(attrs["datetime"])
         if tag == "a" and attrs.get("href"):
+            if self.in_recent:
+                self.recent_links.append(attrs["href"])
             self.links.append(attrs["href"])
             if "menu-item" in (attrs.get("class") or "").split():
                 self.menu.append(attrs["href"])
@@ -62,8 +75,24 @@ class Page(HTMLParser):
 def check_incident(root, base, urls, search):
     route = "when-www-stopped-working/"
     url = base + route
-    if url not in urls or not any(urljoin(base, row["uri"]) == url for row in search):
+    entry = next((row for row in search if urljoin(base, row["uri"]) == url), None)
+    if url not in urls or not entry:
         raise ValueError("Incident missing from sitemap or search")
+
+    home = Page()
+    home.feed((root / "index.html").read_text(encoding="utf-8"))
+    home.close()
+    links = [urljoin(base, href) for href in home.recent_links]
+    dates = home.recent_dates
+    if len(links) != 3 or len(set(links)) != 3 or not set(links) <= urls:
+        raise ValueError("Expected three distinct recent links on Home pointing to published pages")
+    if len(dates) != 3 or dates != sorted(dates, reverse=True):
+        raise ValueError("Expected three dates in descending order on Home")
+    # Allow the report to roll off the list as newer work is published.
+    if url not in links and dates[-1] < entry["date"]:
+        raise ValueError("Incident missing from Recent posts")
+    if url in links and dates[links.index(url)] != entry["date"]:
+        raise ValueError("Incorrect date for the incident on Home")
 
     document = (root / route / "index.html").read_text(encoding="utf-8")
     # The site-wide copyright holder also uses class="author".
@@ -86,7 +115,7 @@ def check_incident(root, base, urls, search):
 
     if not links_to_incident(root / "categories/documentation/index.html"):
         raise ValueError("Incident missing from Docs")
-    for section in ("", "posts", "categories/news"):
+    for section in ("posts", "categories/news"):
         directory = root / section
         for path in [directory / "index.html", *directory.glob("page/*/index.html")]:
             if path.is_file() and links_to_incident(path):
