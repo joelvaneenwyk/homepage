@@ -13,6 +13,11 @@
       padding-left: .8rem;
       list-style: none;
 
+      a {
+        display: block;
+        line-height: 1.75rem;
+      }
+
       a:first-child::before {
         content: "|";
         font-weight: bolder;

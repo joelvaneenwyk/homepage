@@ -15,7 +15,7 @@
             {{- if $showNumber -}}
                 <li class="page-item {{ if eq . $.Paginator }}active{{ end }}">
                     <span class="page-link">
-                        <a href="{{ .URL }}">
+                        <a href="{{ .URL }}" aria-label="Page {{ .PageNumber }}"{{ if eq . $.Paginator }} aria-current="page"{{ end }}>
                             {{- .PageNumber -}}
                         </a>
                     </span>

@@ -42,16 +42,14 @@
 .archive-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: baseline;
   box-sizing: border-box;
   margin: .25rem 0 .25rem 1.5rem;
 }
 
 .archive-item-link {
-  min-width: 10%;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  min-width: 0;
+  overflow-wrap: anywhere;
 
   &:hover {
     color: $global-link-hover-color;
@@ -68,7 +66,7 @@
 }
 
 .archive-item-date {
-  width: 5em;
+  flex: 0 0 5em;
   text-align: right;
   color: $global-font-secondary-color;
 

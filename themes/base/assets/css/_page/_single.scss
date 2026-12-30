@@ -246,6 +246,7 @@
       margin: 1rem 0;
 
       [theme=dark] & {
+        color: $global-font-secondary-color-dark;
         border-left-color: $blockquote-color-dark;
         background-color: rgba($blockquote-color-dark, .2);
       }
