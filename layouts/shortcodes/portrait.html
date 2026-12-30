@@ -1,0 +1,6 @@
+{{- $photo := resources.Get site.Params.home.profile.avatarURL -}}
+{{- $webp := $photo.Process "webp q85" -}}
+<picture>
+    <source type="image/webp" srcset="{{ $webp.RelPermalink }}">
+    <img src="{{ $photo.RelPermalink }}" width="{{ $photo.Width }}" height="{{ $photo.Height }}" alt="{{ site.Title }}">
+</picture>

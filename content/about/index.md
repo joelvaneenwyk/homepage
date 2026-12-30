@@ -4,7 +4,7 @@ description = "Joel Van Eenwyk’s engineering and product work at Microsoft, Ha
 comment = false
 +++
 
-{{< photo src="images/avatar.jpg" linked=false caption="Joel Van Eenwyk" width="300" >}}
+{{< portrait >}}
 
 I’m a software engineer in Portland, Oregon. I’ve ported games to consoles, built tools for artists and helped game studios integrate [Havok Physics](https://unity.com/blog/engine-platform/havok-physics-now-supported-for-production). At Microsoft, I moved from field engineering into program management.
 

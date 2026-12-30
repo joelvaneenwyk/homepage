@@ -32,6 +32,16 @@ def serve_build(route, root, base):
 def check_site(browser, directory, base):
     print(f"Testing {directory} at {base}", flush=True)
     root = Path(directory).resolve(strict=True)
+    # The portrait must load even if a reader disables scripts.
+    static = browser.new_page(java_script_enabled=False, viewport={"width": 320, "height": 640})
+    static.route("**/*", lambda route: serve_build(route, root, base))
+    static.goto(base + "about/")
+    portrait = static.locator("main img[alt='Joel Van Eenwyk']")
+    expect(portrait).to_be_visible()
+    if not portrait.evaluate("img => img.naturalWidth >= img.width"):
+        raise AssertionError(f"About portrait missing or showing a placeholder at {base}")
+    static.close()
+
     page = browser.new_page(viewport={"width": 1366, "height": 900}, service_workers="block")
     page.set_default_timeout(5000)
     page.route("**/*", lambda route: serve_build(route, root, base))
@@ -41,6 +51,8 @@ def check_site(browser, directory, base):
     page.on("request", lambda request: embeds.append(request.url)
             if urlsplit(request.url).hostname == "joelvaneenwyk.disqus.com" else None)
     page.goto(base)
+    optional_scripts = 'script[src*="/lazysizes/"], script[src*="/clipboard/"], script[src*="/sharer/"]'
+    expect(page.locator(optional_scripts)).to_have_count(0)
     page.locator("#search-toggle-desktop").click()
     page.get_by_role("combobox", name="Search this site").fill("Emscripten")
     page.locator(".suggestion-title").filter(has_text="Emscripten").first.click()
@@ -56,6 +68,11 @@ def check_site(browser, directory, base):
     expect(load_comments).to_be_enabled()
     if embeds != ["https://joelvaneenwyk.disqus.com/embed.js"]:
         raise AssertionError(f"Unexpected Disqus requests: {embeds}")
+
+    page.goto(base + "2016-appveyor/")
+    expect(page.locator(".code-header .copy").first).to_be_attached()
+    expect(page.locator("[data-sharer]").first).to_be_attached()
+    expect(page.locator('script[src*="/sharer/"]')).to_have_count(1)
 
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(base)
