@@ -55,11 +55,10 @@ If you use [Task](https://taskfile.dev/), run `task preview`, `task build` or
 
 ### Mobile Lighthouse audits
 
-Pull requests and manual workflow runs audit Home, About, a post and the
-incident report in Chrome. The Actions summary shows scores and failed audit
-IDs. The [audit script](scripts/check-lighthouse.py) lists known accessibility
-findings by page. Remove each ID as the underlying problem is fixed. A new
-accessibility failure fails the check. Performance scores are advisory because
+Pull requests and manual workflow runs audit Home, About, Posts, a technical
+article and the incident report in Chrome. The [audit script](scripts/check-lighthouse.py)
+reports scores and failed audit IDs in GitHub Actions. Any failed accessibility
+audit fails the check. Performance scores are advisory because
 the local server omits production caching, compression and remote HTTPS embeds.
 Continue to test keyboard navigation and screen reader support manually.
 
