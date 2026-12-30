@@ -25,17 +25,14 @@
     "email": "joel.vaneenwyk@gmail.com"
   },
   "type": "module",
-  "main": "dist/server/server.cjs",
   "workspaces": [
-    "src/server",
     "src/tools",
     "themes/base"
   ],
   "scripts": {
-    "build": "yarn build:theme && yarn build:hugo && yarn build:server",
+    "build": "yarn build:theme && yarn build:hugo",
     "build:hugo": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic --gc --logLevel=debug",
     "build:pretty": "prettier --config ./prettier.config.mjs --write \"**/*\"",
-    "build:server": "yarn workspace @joelvaneenwyk/tools build:compile",
     "build:theme": "yarn workspace loveit-src build:assets",
     "build:theme:babel": "yarn workspace loveit-src babel",
     "build:theme:segmentit": "yarn workspace loveit-src build-lunr-segmentit",
@@ -43,10 +40,8 @@
     "github": "act",
     "hugo": "hugo --cleanDestinationDir --enableGitInfo --forceSyncStatic",
     "lint": "eslint \"*.mjs\" \"src/**/*.ts\"",
-    "start": "yarn workspace @joelvaneenwyk/server start",
-    "start-dev": "yarn typecheck && yarn start",
-    "test": "yarn typecheck && yarn build:server && node dist/server/server.cjs --test",
-    "typecheck": "yarn workspace @joelvaneenwyk/server typecheck && yarn workspace @joelvaneenwyk/tools typecheck",
+    "test": "yarn typecheck",
+    "typecheck": "yarn workspace @joelvaneenwyk/tools typecheck",
     "audit": "yarn npm audit --all --recursive",
     "upgrade": "yarn up -R \"*\" \"@*/*\"",
     "watch": "hugo server"

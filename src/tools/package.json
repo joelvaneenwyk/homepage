@@ -6,20 +6,15 @@
   "license": "ISC",
   "author": "Joel Van Eenwyk",
   "exports": {
-    ".": "./build.ts",
-    "./beautify": "./beautify.ts",
-    "./build": "./build.ts"
+    "./beautify": "./beautify.ts"
   },
-  "main": "build.ts",
   "scripts": {
-    "build": "yarn build:compile && yarn build:beautify",
+    "build": "yarn build:beautify",
     "build:beautify": "tsx ./beautify.ts",
-    "build:compile": "tsx ./build.ts",
     "typecheck": "tsc --version && tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "esbuild": "0.28.2",
     "prettier": "3.10.3",
     "tsx": "4.23.16",
     "typescript": "7.1.2"

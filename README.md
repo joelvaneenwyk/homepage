@@ -31,7 +31,9 @@ Start the preview server from the repository root.
 hugo server
 ```
 
-Open [localhost:1313](http://localhost:1313/) to preview changes.
+Open [localhost:1313](http://localhost:1313/) to preview changes. To inspect the
+built production files after running the checks below, use
+`python3 -m http.server 8000 --bind 127.0.0.1 --directory dist/www`.
 
 ## Build and verify
 
@@ -56,9 +58,10 @@ If you use [Task](https://taskfile.dev/), run `task preview`, `task build` or
 Use Node.js 26 and [Corepack](https://github.com/nodejs/corepack) to run the
 Yarn version pinned in [package.json](package.json).
 
-The server and tools workspaces use TypeScript 7. The root keeps TypeScript 6
-for ESLint and editor plugins that need its compiler API. Run
-`corepack yarn typecheck` to check both workspaces with their own compilers.
+The tools workspace uses TypeScript 7 to check the HTML formatter. The root
+keeps TypeScript 6 for ESLint and editor plugins that need its compiler API.
+`corepack yarn test` runs the formatter's type check. GitHub Actions checks
+the generated pages separately in Chrome.
 
 ```sh
 corepack yarn install --immutable --mode=skip-build
