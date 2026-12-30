@@ -14,6 +14,7 @@ from functools import cache
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
+from urllib.robotparser import RobotFileParser
 
 
 PRODUCTION_URL = "https://joelvaneenwyk.com/"
@@ -125,6 +126,21 @@ def check_incident(root, base, urls, search):
             raise ValueError(f"Incident listed in post feed {path}")
 
 
+def check_robots(root, base):
+    rules = RobotFileParser()
+    rules.parse((root / "robots.txt").read_text(encoding="utf-8").splitlines())
+    if rules.site_maps() != [urljoin(base, "sitemap.xml")]:
+        raise ValueError("Missing or incorrect sitemap in robots.txt")
+    if not rules.can_fetch("*", base):
+        raise ValueError(f"Homepage blocked by robots.txt: {base}")
+    for directory in ("tmp/", "thirdparty/", "data/"):
+        if rules.can_fetch("*", urljoin(base, directory)):
+            raise ValueError(f"Missing restriction for {directory} in robots.txt")
+    for agent in ("MJ12bot", "AhrefsBot", "ZoominfoBot"):
+        if rules.can_fetch(agent, base):
+            raise ValueError(f"Missing restriction for {agent} in robots.txt")
+
+
 def check(root, base):
     def local(url):
         if not url or not url.startswith(base):
@@ -202,8 +218,7 @@ def check(root, base):
         if canonical.get(local(url)) != [url]:
             raise ValueError(f"Missing page or wrong canonical: {url}")
 
-    if f"Sitemap: {base}sitemap.xml" not in (root / "robots.txt").read_text().splitlines():
-        raise ValueError("Missing or incorrect sitemap in robots.txt")
+    check_robots(root, base)
 
     feed = ET.parse(root / "index.xml")
     items = feed.findall("channel/item")
