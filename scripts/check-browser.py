@@ -113,6 +113,31 @@ def check_site(browser, directory, base):
     search.press("Escape")
     expect(toggle).to_be_focused()
     expect(toggle).to_have_attribute("aria-expanded", "false")
+
+    page.goto(base + "2016-appveyor/")
+    title = page.get_by_role("button", name="yaml code")
+    copy = page.get_by_role("button", name="Copy to clipboard")
+    panel = page.locator(".highlight .table-wrapper")
+    expect(title).to_have_attribute("aria-expanded", "true")
+    expect(title).to_have_attribute("aria-controls", panel.get_attribute("id"))
+    title.press("Enter")
+    expect(title).to_have_attribute("aria-expanded", "false")
+    expect(panel).to_have_js_property("inert", True)
+    expect(copy).to_be_hidden()
+    title.press("Space")
+    expect(title).to_have_attribute("aria-expanded", "true")
+    expect(panel).to_have_js_property("inert", False)
+    page.keyboard.press("Tab")
+    expect(copy).to_be_focused()
+    # Check the selected text without changing the developer's clipboard.
+    page.evaluate("""document.addEventListener("copy", event => {
+        event.preventDefault();
+        window.copied = getSelection().toString();
+    }, {once: true})""")
+    copy.press("Enter")
+    expect(copy).to_be_focused()
+    if page.evaluate("window.copied") != panel.locator("code").last.inner_text():
+        raise AssertionError("Copy must select the code without line numbers")
     page.close()
 
 
