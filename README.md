@@ -51,6 +51,23 @@ without rebuilding, omit `--build`.
 If you use [Task](https://taskfile.dev/), run `task preview`, `task build` or
 `task check`. The same actions are available in VS Code under **Tasks: Run Task**.
 
+### Mobile Lighthouse audits
+
+Pull requests and manual workflow runs audit Home, About, a post and the
+incident report in Chrome. The Actions summary shows scores and failed audit
+IDs. The [audit script](scripts/check-lighthouse.py) lists known accessibility
+findings by page. Remove each ID as the underlying problem is fixed. A new
+accessibility failure fails the check. Performance scores are advisory because
+the local server omits production caching, compression and remote HTTPS embeds.
+Continue to test keyboard navigation and screen reader support manually.
+
+To reproduce after building, use Node.js 26 and Chrome. Open the HTML reports
+in `dist/lighthouse` for details. Full reports stay on the machine running the audit.
+
+```sh
+npm exec --yes --ignore-scripts --package=lighthouse@13.9.1 -- python3 scripts/check-lighthouse.py
+```
+
 ### Development tools
 
 Use Node.js 26 and [Corepack](https://github.com/nodejs/corepack) to run the
