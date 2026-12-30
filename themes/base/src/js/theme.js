@@ -128,23 +128,21 @@ class Theme {
         const $searchClear = document.getElementById(`search-clear-${suffix}`);
         if (isMobile) {
             this._searchMobileOnce = true;
-            $searchInput.addEventListener('focus', () => {
+            // Let keyboard users tab past the search box to the menu links.
+            const openSearch = () => {
                 document.body.classList.add('blur');
                 $header.classList.add('open');
-            }, false);
+            };
+            $searchInput.addEventListener('click', openSearch);
+            $searchInput.addEventListener('input', openSearch);
             document.getElementById('search-cancel-mobile').addEventListener('click', () => {
-                $header.classList.remove('open');
-                document.body.classList.remove('blur');
-                document.getElementById('menu-toggle-mobile').classList.remove('active');
-                document.getElementById('menu-toggle-mobile').setAttribute('aria-expanded', 'false');
-                document.getElementById('menu-mobile').classList.remove('active');
-                $searchLoading.style.display = 'none';
-                $searchClear.style.display = 'none';
-                this._searchMobile && this._searchMobile.autocomplete.setVal('');
-            }, false);
+                this.closeOverlay();
+                document.getElementById('menu-toggle-mobile').focus();
+            });
             $searchClear.addEventListener('click', () => {
                 $searchClear.style.display = 'none';
                 this._searchMobile && this._searchMobile.autocomplete.setVal('');
+                $searchInput.focus();
             }, false);
             this._searchMobileOnClickMask = this._searchMobileOnClickMask || (() => {
                 $header.classList.remove('open');
@@ -158,13 +156,16 @@ class Theme {
             $searchToggle.addEventListener('click', () => {
                 document.body.classList.add('blur');
                 $header.classList.add('open');
+                $searchToggle.setAttribute('aria-expanded', 'true');
                 $searchInput.focus();
             }, false);
             $searchClear.addEventListener('click', () => {
                 $searchClear.style.display = 'none';
                 this._searchDesktop && this._searchDesktop.autocomplete.setVal('');
+                $searchInput.focus();
             }, false);
             this._searchDesktopOnClickMask = this._searchDesktopOnClickMask || (() => {
+                $searchToggle.setAttribute('aria-expanded', 'false');
                 $header.classList.remove('open');
                 $searchLoading.style.display = 'none';
                 $searchClear.style.display = 'none';
@@ -749,7 +750,14 @@ class Theme {
     }
 
     onResize() {
+        let mobile = this.util.isMobile();
         window.addEventListener('resize', () => {
+            // Close the hidden header on rotation, but keep search open for the on-screen keyboard.
+            const nextMobile = this.util.isMobile();
+            if (mobile !== nextMobile) {
+                mobile = nextMobile;
+                this.closeOverlay();
+            }
             if (!this._resizeTimeout) {
                 this._resizeTimeout = window.setTimeout(() => {
                     this._resizeTimeout = null;
@@ -762,11 +770,24 @@ class Theme {
         }, false);
     }
 
+    closeOverlay() {
+        for (let event of this.clickMaskEventSet) event();
+        document.body.classList.remove('blur');
+    }
+
     onClickMask() {
-        document.getElementById('mask').addEventListener('click', () => {
-            for (let event of this.clickMaskEventSet) event();
-            document.body.classList.remove('blur');
-        }, false);
+        document.getElementById('mask').addEventListener('click', () => this.closeOverlay());
+        document.addEventListener('keydown', event => {
+            if (event.key !== 'Escape' || !document.body.classList.contains('blur')) return;
+            const trigger = this.util.isMobile() ? 'menu-toggle-mobile' : 'search-toggle-desktop';
+            this.closeOverlay();
+            document.getElementById(trigger).focus();
+        });
+        document.addEventListener('focusin', event => {
+            if (document.body.classList.contains('blur') && !event.target.closest('header, .search-dropdown')) {
+                this.closeOverlay();
+            }
+        });
     }
 
     init() {

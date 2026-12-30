@@ -1,3 +1,15 @@
+.skip-link {
+  position: fixed;
+  z-index: 250;
+  left: 1rem;
+  top: .5rem;
+  padding: .5rem 1rem;
+  background: $global-background-color;
+
+  &:not(:focus) { transform: translateY(-150%); }
+  [theme=dark] & { background: $global-background-color-dark; }
+}
+
 header {
   width: 100%;
   z-index: 150;
@@ -44,6 +56,21 @@ header {
   white-space: nowrap;
   text-overflow: ellipsis;
   @include flex(10);
+}
+
+.menu button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  min-width: 1.5rem;
+  cursor: pointer;
+
+  &:hover {
+    color: $global-link-hover-color;
+    [theme=dark] & { color: $global-link-hover-color-dark; }
+  }
 }
 
 .menu .menu-item {
@@ -153,7 +180,7 @@ header :focus-visible {
     }
 
     .search-toggle:hover {
-      cursor: default;
+      cursor: text;
     }
   }
 }
@@ -218,11 +245,16 @@ header :focus-visible {
     }
   }
 
+  // Leave room for the input without clipping half of a navigation label.
+  @media (max-width: 80rem) {
+    &.open .menu-inner > :is(a, .delimiter) { display: none; }
+  }
+
   &.open .header-wrapper .menu .menu-item.search {
     margin: 0 .25rem 0 .5rem;
 
     input {
-      width: 24rem;
+      width: min(24rem, 48vw);
     }
   }
 }
@@ -297,6 +329,11 @@ header :focus-visible {
     }
 
     .menu {
+      box-sizing: border-box;
+      max-height: calc(100vh - var(--header-height));
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+      overscroll-behavior: contain;
       text-align: center;
       background: $header-background-color;
       border-top: 2px solid $global-border-color;
@@ -314,6 +351,7 @@ header :focus-visible {
       }
 
       .search {
+        min-width: 0;
         flex-grow: 10;
 
         .algolia-autocomplete, input {
@@ -324,6 +362,9 @@ header :focus-visible {
       .search-button {
         top: 0;
       }
+
+      .search-toggle { pointer-events: none; }
+      .theme-switch { width: 100%; }
 
       .search-cancel {
         display: none;
