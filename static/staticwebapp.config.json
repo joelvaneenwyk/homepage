@@ -1,0 +1,22 @@
+{
+  "routes": [
+    {
+      "route": "/*.{css,js}",
+      "headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+      }
+    },
+    {
+      "route": "/*.{jpg,jpeg,png,gif,svg,webp,avif,ico,woff,woff2}",
+      "headers": {
+        "Cache-Control": "public, max-age=86400"
+      }
+    }
+  ],
+  "globalHeaders": {
+    "Content-Security-Policy": "base-uri 'self'; object-src 'none'; frame-ancestors 'none'",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+    "Referrer-Policy": "same-origin",
+    "X-Content-Type-Options": "nosniff"
+  }
+}

@@ -159,6 +159,13 @@ def check(root, base):
         if local(row["permalink"]).is_file():
             raise ValueError(f"Draft published: {row['path']}")
 
+    # Azure caches every CSS and JS URL for a year. Check even unlinked files.
+    for path in root.rglob("*"):
+        if path.suffix.lower() in (".css", ".js") and path.is_file():
+            digest = hashlib.sha512(path.read_bytes()).hexdigest()
+            if not path.stem.endswith("." + digest):
+                raise ValueError(f"Immutable asset lacks its content fingerprint: {path}")
+
     canonical = {}
     assets = set()
     for path in root.rglob("*.html"):
