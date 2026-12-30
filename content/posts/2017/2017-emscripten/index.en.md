@@ -4,18 +4,19 @@ title: "Emscripten"
 date: 2017-05-20T15:58:26+08:00
 lastmod: 2017-05-20T15:58:26+08:00
 draft: false
-description: "Explorations into Emscripten and WASM."
+description: "A 2017 development note on a Python architecture mismatch and integrating Emscripten with Visual Studio."
 tags: ["News", "Programming", "JavaScript"]
-categories: ["documentation"]
+categories: ["Development Notes"]
 toc:
   auto: false
 ---
 
-As it happens, we can't actually build native plugins since VSCode is built off Javascript/Typescript.
+> **Archive note · May 2017**
+> These notes cover the Windows toolchain for a VS Code plugin experiment in 2017. The exact Emscripten version and error text are missing from the original entry.
 
 I have a vague memory of setting up Emscripten in the past and it not being that painful to setup, but this experience was less than pleasant.
 
-The major issue I ran into was that 'emcc.bat' calls 'Python' but the default version of Python that I use is 32-bit while the binaries included in most standard versions of Emscripten are 64-bit. This results in a somewhat obscure error "#todo"
+The major issue I ran into was that `emcc.bat` called my default Python interpreter, which was 32-bit. The binaries in the Emscripten distribution were 64-bit.
 
 The other problem is that vs-code always assumes that you install the plugin which results in copying files destructively into the MSBuild folder. This is, I suppose, fine for some people, but I want an out-of-the-box solution that just works. To do this, you need to have import statements in the vcxproj file for Visual Studio. This also means significant changes to vs-code.
 

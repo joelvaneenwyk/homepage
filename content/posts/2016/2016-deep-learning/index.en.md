@@ -2,7 +2,7 @@
 title: "Deep Learning"
 date: 2016-01-27T15:58:26+08:00
 lastmod: 2016-01-27T15:58:26+08:00
-description: "Explorations into open source build systems for Windows using DosBox."
+description: "A 2016 note on why Python could not import Caffe on Windows and which directory belonged on PYTHONPATH."
 tags: ["News", "Programming", "JavaScript"]
 categories: ["News"]
 weight: 2
@@ -11,27 +11,18 @@ toc:
   auto: false
 ---
 
+> **Archive note · January 2016**
+> This example uses the Windows build of Caffe and 64-bit Anaconda from that period.
+
 Turns out deep learning is kind of a big deal right now and for good reason. It's cool, powerful, GPU-friendly, and just pretty great. I wanted to be a part of the fun and realized it wasn't as easy to do for Windows developers. But the good news is that it is actually supported.
 
 Found this useful: <https://www.quora.com/How-does-Enthought-Canopy-compare-to-Anaconda>
 
-The stack:
+## Importing Caffe
 
-* Anaconda x64 (<https://www.continuum.io/downloads>)
-  * Make sure to select the 64-bit version!
+I ran into [this import problem](https://github.com/BVLC/caffe/issues/782) while working on it. The trick was to point `PYTHONPATH` at the directory containing the `caffe` package. On my machine that was `D:\Tools\caffe\Build\x64\Release\pycaffe`. The `caffe` subdirectory sits one level too deep for `import caffe`.
 
-Steps:
-
-* Install Anaconda x64
-  * Alternative could use <http://conda.pydata.org/miniconda.html> but haven't tried it
-* git clone <https://github.com/BVLC/caffe/tree/windows>
-* pip install
-
-# Issues
-
-* Ran into <https://github.com/BVLC/caffe/issues/782> while working on it and the issue was that my PYTHONPATH was not set to D:\Tools\caffe\Build\x64\Release\pycaffe. Do NOT set it to the subdirectory: D:\Tools\caffe\Build\x64\Release\pycaffe\caffe
-
-# Resources
+## Resources
 
 * <https://www.scipy.org/install.html>
 * <https://www.enthought.com/products/canopy/>

@@ -58,9 +58,9 @@ RSS = { url = "index.xml" }
 main = [
   { identifier = "home", name = "Home", pageRef = "/", title = "Home", weight = -1 },
   { identifier = "posts", name = "Posts", url = "posts/", weight = 1 },
-  { identifier = "tags", name = "Tags", url = "tags/", weight = 2 },
-  { identifier = "categories", name = "Categories", url = "categories/", weight = 3 },
-  { identifier = "documentation", name = "Docs", url = "categories/documentation/", weight = 4 },
-  { identifier = "about", name = "About", url = "about/", weight = 5 },
+  { identifier = "about", name = "About", url = "about/", weight = 2 },
+  { identifier = "tags", name = "Tags", url = "tags/", weight = 3 },
+  { identifier = "categories", name = "Categories", url = "categories/", weight = 4 },
+  { identifier = "documentation", name = "Docs", url = "categories/documentation/", weight = 5 },
   { identifier = "github", title = "GitHub", pre = "<i class='fab fa-github fa-fw'></i>", url = "https://github.com/joelvaneenwyk", weight = 6 },
 ]
