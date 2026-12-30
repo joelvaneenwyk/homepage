@@ -799,6 +799,8 @@ class Theme {
             this.initMenuMobile();
             this.initSwitchTheme();
             this.initSearch();
+            this.onClickMask();
+            this.onResize();
             this.initDetails();
             this.initLightGallery();
             this.initHighlight();
@@ -819,8 +821,6 @@ class Theme {
             this.initComment();
 
             this.onScroll();
-            this.onResize();
-            this.onClickMask();
         }, 100);
     }
 }
