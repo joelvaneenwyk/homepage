@@ -1,0 +1,2 @@
+# Keep live reload and unversioned preview assets out of the production build.
+publishDir = "dist/preview"
