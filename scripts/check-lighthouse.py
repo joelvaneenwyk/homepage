@@ -4,6 +4,7 @@ import json
 import os
 import shutil
 import subprocess
+from contextlib import contextmanager
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -41,6 +42,17 @@ def failed_audits(result, category):
             yield ref["id"]
 
 
+@contextmanager
+def serve_build():
+    handler = partial(SimpleHTTPRequestHandler, directory="dist/www")
+    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            yield f"http://127.0.0.1:{server.server_port}"
+        finally:
+            server.shutdown()
+
+
 def main():
     lighthouse = shutil.which("lighthouse")
     if not lighthouse:
@@ -49,34 +61,33 @@ def main():
     summary = [
         "### Mobile Lighthouse on the local build",
         "",
-        "| Page | Performance | Accessibility | Best practices | SEO | Failed non-performance audits |",
-        "| ---- | ----------- | ------------- | -------------- | --- | ----------------------------- |",
+        "| Page | Performance | Accessibility | Best practices | SEO | Other failed audits |",
+        "| ---- | ----------- | ------------- | -------------- | --- | ------------------- |",
     ]
     regressions = []
-    handler = partial(SimpleHTTPRequestHandler, directory="dist/www")
-    with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
-        Thread(target=server.serve_forever, daemon=True).start()
-        try:
-            for path, known in KNOWN_ACCESSIBILITY.items():
-                url = f"http://127.0.0.1:{server.server_port}{path}"
-                result = audit(lighthouse, url, REPORTS / (path.strip("/") or "home"))
-                scores = [str(round(result["categories"][key]["score"] * 100)) for key in CATEGORIES]
-                failures = [f"`{item}`" for key in CATEGORIES[1:] for item in failed_audits(result, key)]
-                summary.append("| " + " | ".join([path, *scores, ", ".join(failures) or "None"]) + " |")
-                for item in failed_audits(result, "accessibility"):
-                    if item not in known:
-                        regressions.append(f"{path} {item}")
-        finally:
-            server.shutdown()
+    resolved = []
+    with serve_build() as base:
+        for path, known in KNOWN_ACCESSIBILITY.items():
+            result = audit(lighthouse, base + path, REPORTS / (path.strip("/") or "home"))
+            scores = [str(round(result["categories"][key]["score"] * 100)) for key in CATEGORIES]
+            failures = {key: set(failed_audits(result, key)) for key in CATEGORIES[1:]}
+            ids = [f"`{item}`" for items in failures.values() for item in sorted(items)]
+            summary.append("| " + " | ".join([path, *scores, ", ".join(ids) or "None"]) + " |")
+            found = failures["accessibility"]
+            regressions.extend(f"{path} {key}" for key in sorted(found - known))
+            resolved.extend(f"{path} {key}" for key in sorted(known - found))
 
     summary.extend(["", "Local scores exclude production caching, compression and external HTTPS embeds."])
+    if resolved:
+        summary.extend(["", "Remove these resolved exceptions from `scripts/check-lighthouse.py`.", ""])
+        summary.extend(f"- `{item}`" for item in resolved)
     output = "\n".join(summary) + "\n"
     print(output)
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
             file.write(output)
     if regressions:
-        raise SystemExit("New accessibility failures: " + ", ".join(regressions))
+        raise SystemExit("New accessibility failures on " + ", ".join(regressions))
 
 
 if __name__ == "__main__":
