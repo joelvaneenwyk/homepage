@@ -29,6 +29,5 @@ ratings:
     - '**.rb'
 
 exclude_paths:
-  - 'src/server/deprecated/cheeses/output/'
   - 'typings/'
   - '**.pdf'
