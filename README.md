@@ -90,5 +90,11 @@ corepack yarn lint
 corepack yarn test
 ```
 
+The theme ships the Font Awesome glyph rules and Animate.css effects used by
+the site. Use complete class names in templates, Markdown, social data and
+JavaScript so the sync script can find them. When adding or removing icons or
+animations, run `corepack yarn workspace loveit-src sync-assets` and commit
+the resulting stylesheet changes. CI checks them against the pinned packages.
+
 See the [dependency update report](docs/reports/2026-12-28-dependency-security.md)
 for the reasoning behind the pinned versions.
