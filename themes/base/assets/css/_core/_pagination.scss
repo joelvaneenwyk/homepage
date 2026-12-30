@@ -9,17 +9,22 @@
 
   a {
     font-size: .8rem;
-    color: #bfbfbf;
+    display: grid;
+    place-items: center;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+    color: $global-font-secondary-color;
+
+    [theme=dark] & { color: $global-font-secondary-color-dark; }
     letter-spacing: .1rem;
     font-weight: 700;
-    padding: 5px 5px;
     text-decoration: none;
     @include transition(0.3s);
   }
 
   li {
     padding-bottom: 3px;
-    margin: 0 20px;
+    margin: 0 .25rem;
     box-sizing: border-box;
     position: relative;
     display: inline;
@@ -52,11 +57,6 @@
       background: $pagination-link-hover-color-dark;
     }
 
-    &:before .active,
-    &:after .active {
-      width: 100%;
-    }
-
     &:before {
       left: 50%;
     }
@@ -84,7 +84,7 @@
 
       &:before,
       &:after {
-        width: 60%;
+        width: 50%;
       }
     }
   }

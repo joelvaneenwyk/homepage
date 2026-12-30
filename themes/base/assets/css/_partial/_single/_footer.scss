@@ -50,8 +50,20 @@
       }
 
       .post-info-share {
-        a * {
-          vertical-align: text-bottom;
+        button {
+          font: inherit;
+          color: inherit;
+          background: transparent;
+          border: 0;
+          min-width: 2rem;
+          min-height: 2rem;
+          padding: 0;
+          cursor: pointer;
+
+          &:hover {
+            color: $single-link-color;
+            [theme=dark] & { color: $single-link-color-dark; }
+          }
         }
       }
     }

@@ -1,3 +1,5 @@
+@use "sass:map";
+
 // ==============================
 // Override variables
 // ==============================
@@ -8,3 +10,22 @@ $global-font-secondary-color-dark: #b6b8c2;
 $single-link-color: #176687;
 $single-link-color-dark: #86cce9;
 $global-link-hover-color: #176687;
+
+// Preserve the light theme's syntax colors with readable contrast on #f5f5f5.
+$code-color: #b42318;
+$code-info-color: #565962;
+$code-highlight-color-map: map.merge($code-highlight-color-map, (
+  "p": #595e68,
+  "w": #595e68,
+  "nt": #185bc1,
+  "nv": #185bc1,
+  "l": #146e69,
+  "s1": #177031,
+  "s2": #177031,
+  "sd": #177031,
+  "o": #915000,
+));
+$code-highlight-color-map-dark: map.merge($code-highlight-color-map-dark, (
+  "l": #46bcb2,
+  "ld": #46bcb2,
+));
