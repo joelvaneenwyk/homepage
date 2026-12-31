@@ -396,7 +396,7 @@ class Theme {
       showZoomInOutIcons: true
     });
   }
-  initHighlight() {
+  initTable() {
     this.util.forEach(document.querySelectorAll('.highlight > pre.chroma'), $preChroma => {
       const $chroma = document.createElement('div');
       $chroma.className = $preChroma.className;
@@ -411,50 +411,58 @@ class Theme {
       $preChroma.parentElement.replaceChild($chroma, $preChroma);
       $td.appendChild($preChroma);
     });
-    this.util.forEach(document.querySelectorAll('.highlight > .chroma'), $chroma => {
+    this.util.forEach(document.querySelectorAll('.content table'), $table => {
+      const $wrapper = document.createElement('div');
+      $wrapper.className = 'table-wrapper';
+      $table.parentElement.replaceChild($wrapper, $table);
+      $wrapper.appendChild($table);
+    });
+  }
+  initHighlight() {
+    document.querySelectorAll('.highlight > .chroma > .table-wrapper').forEach(($panel, index) => {
+      const $chroma = $panel.parentElement;
       const $codeElements = $chroma.querySelectorAll('pre.chroma > code');
       if ($codeElements.length) {
         const $code = $codeElements[$codeElements.length - 1];
+        const code = $code.innerText;
         const $header = document.createElement('div');
         $header.className = 'code-header ' + $code.className.toLowerCase();
-        const $title = document.createElement('span');
+        const $title = document.createElement('button');
+        $title.type = 'button';
         $title.classList.add('code-title');
-        $title.insertAdjacentHTML('afterbegin', '<i class="arrow fas fa-chevron-right fa-fw" aria-hidden="true"></i>');
-        $title.addEventListener('click', () => {
-          $chroma.classList.toggle('open');
-        }, false);
+        $title.setAttribute('aria-label', $code.dataset.lang ? `${$code.dataset.lang} code` : 'Code');
+        $panel.id = `code-panel-${index + 1}`;
+        $title.setAttribute('aria-controls', $panel.id);
+        $title.insertAdjacentHTML('afterbegin', '<i class="arrow fas fa-chevron-right fa-fw" aria-hidden="true"></i><i class="ellipses fas fa-ellipsis-h fa-fw" aria-hidden="true"></i>');
+        const setExpanded = expanded => {
+          $chroma.classList.toggle('open', expanded);
+          $title.setAttribute('aria-expanded', String(expanded));
+          $panel.inert = !expanded;
+        };
+        const {
+          maxShownLines,
+          copyTitle
+        } = this.config.code;
+        setExpanded(maxShownLines < 0 || code.split('\n').length < maxShownLines + 2);
+        $title.addEventListener('click', () => setExpanded($panel.inert));
         $header.appendChild($title);
-        const $ellipses = document.createElement('span');
-        $ellipses.insertAdjacentHTML('afterbegin', '<i class="fas fa-ellipsis-h fa-fw" aria-hidden="true"></i>');
-        $ellipses.classList.add('ellipses');
-        $ellipses.addEventListener('click', () => {
-          $chroma.classList.add('open');
-        }, false);
-        $header.appendChild($ellipses);
-        const $copy = document.createElement('span');
-        $copy.insertAdjacentHTML('afterbegin', '<i class="far fa-copy fa-fw" aria-hidden="true"></i>');
-        $copy.classList.add('copy');
-        const code = $code.innerText;
-        if (this.config.code.maxShownLines < 0 || code.split('\n').length < this.config.code.maxShownLines + 2) $chroma.classList.add('open');
-        if (this.config.code.copyTitle) {
+        if (copyTitle) {
+          const $copy = document.createElement('button');
+          $copy.type = 'button';
+          $copy.insertAdjacentHTML('afterbegin', '<i class="far fa-copy fa-fw" aria-hidden="true"></i>');
+          $copy.classList.add('copy');
           $copy.setAttribute('data-clipboard-text', code);
-          $copy.title = this.config.code.copyTitle;
+          $copy.setAttribute('aria-label', copyTitle);
+          $copy.title = copyTitle;
           const clipboard = new ClipboardJS($copy);
-          clipboard.on('success', _e => {
+          clipboard.on('success', event => {
+            event.clearSelection();
             this.util.animateCSS($code, 'animate__flash');
           });
           $header.appendChild($copy);
         }
         $chroma.insertBefore($header, $chroma.firstChild);
       }
-    });
-  }
-  initTable() {
-    this.util.forEach(document.querySelectorAll('.content table'), $table => {
-      const $wrapper = document.createElement('div');
-      $wrapper.className = 'table-wrapper';
-      $table.parentElement.replaceChild($wrapper, $table);
-      $wrapper.appendChild($table);
     });
   }
   initHeaderLink() {
@@ -853,8 +861,8 @@ class Theme {
       this.onResize();
       this.initDetails();
       this.initLightGallery();
-      this.initHighlight();
       this.initTable();
+      this.initHighlight();
       this.initHeaderLink();
       this.initMath();
       this.initMermaid();
