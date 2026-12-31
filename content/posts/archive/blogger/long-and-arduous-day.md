@@ -1,7 +1,9 @@
 ---
 title: 'Long and arduous day'
 date: 2005-10-26T19:50:00.000-07:00
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 ---
 
 The title really says it all, which means this will definitely be a short update. Spent much of the day studying for my two tests with little breaks to work on the scripting portion of the engine. Also added another two pages onto the article I'm writing regarding the creation of production-level software...that should be an interesting read once it's done.

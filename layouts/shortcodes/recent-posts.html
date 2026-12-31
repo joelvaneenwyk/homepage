@@ -1,4 +1,7 @@
 {{- $posts := where .Site.RegularPages "Type" "posts" -}}
+{{- if where $posts "Params.private" true -}}
+  {{- errorf "A private post is listed. Check its draft and build settings in front matter (see AGENTS.md)." -}}
+{{- end -}}
 {{- $featured := where .Site.RegularPages "Params.showinrecent" true -}}
 {{- $published := where (union $posts $featured) "Draft" false -}}
 {{- $recent := where $published "Params.hiddenfromhomepage" "!=" true -}}

@@ -1,7 +1,9 @@
 ---
 title: 'Thanksgiving day'
 date: 2005-11-24T19:10:00.000-08:00
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 ---
 
 Started the day off with some good coffee, worked some, and then at lunch time went to a friend's house to spend Thanksgiving. There were quite a few people as much of his family was there. The food was great--turkey, stuffing, cranberry salad, rolls, and so much more! It's good to have friends who can cook. ;)

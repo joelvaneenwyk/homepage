@@ -1,7 +1,9 @@
 ---
 title: 'Music and Houdini'
 date: 2005-09-12T21:04:00.000-07:00
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 
 # cspell:ignore Evergrey
 ---

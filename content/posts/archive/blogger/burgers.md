@@ -1,7 +1,9 @@
 ---
 title: 'Burgers'
 date: 2005-11-20T21:47:00.000-08:00
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 ---
 
 Today was chilly. Actually, the days have just been getting progressively colder. Wait a minute, it is winter after all so I suppose that makes sense...yeah.
