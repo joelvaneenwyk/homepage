@@ -179,11 +179,19 @@ def check(root, base):
 
     canonical = {}
     assets = set()
+    contact_pages = {root / "index.html", root / "contact/index.html"}
+    recipients = set()
     for path in root.rglob("*.html"):
         page = Page()
         page.feed(path.read_text(encoding="utf-8"))
         page.close()
         canonical[path] = page.canonicals
+        if path in contact_pages:
+            # Keep public inquiries independent of domain forwarding until verified (#198).
+            links = [unquote(link) for link in page.links if link.lower().startswith("mailto:")]
+            if len(links) != 1 or not re.fullmatch(r"mailto:[a-z0-9.+_-]+@gmail\.com", links[0], re.I):
+                raise ValueError(f"Expected one direct Gmail contact link in {path}")
+            recipients.add(links[0])
         if path in (root / "index.html", root / "about/index.html"):
             if [page.social.get("og:url")] != page.canonicals:
                 raise ValueError(f"Incorrect canonical or social URL in {path}")
@@ -218,6 +226,9 @@ def check(root, base):
             if integrity(asset) != expected:
                 raise ValueError(f"Missing or incorrect integrity in {path} for {src}")
             assets.add(asset)
+
+    if not contact_pages.issubset(canonical) or len(recipients) != 1:
+        raise ValueError("Home and Contact must both link to the same mailbox")
 
     search = json.loads((root / "index.json").read_text(encoding="utf-8"))
     if not search:
