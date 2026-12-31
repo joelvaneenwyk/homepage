@@ -11,13 +11,7 @@ from pathlib import Path
 from threading import Thread
 
 
-# Report pre-existing issues too. Remove each ID when its template is fixed.
-KNOWN_ACCESSIBILITY = {
-    "/": set(),
-    "/about/": set(),
-    "/2017-emscripten/": {"color-contrast", "target-size", "svg-img-alt"},
-    "/when-www-stopped-working/": {"color-contrast"},
-}
+PAGES = ("/", "/about/", "/posts/", "/2017-emscripten/", "/when-www-stopped-working/")
 CATEGORIES = ("performance", "accessibility", "best-practices", "seo")
 REPORTS = Path("dist/lighthouse")
 
@@ -61,33 +55,27 @@ def main():
     summary = [
         "### Mobile Lighthouse on the local build",
         "",
-        "| Page | Performance | Accessibility | Best practices | SEO | Other failed audits |",
+        "| Page | Performance | Accessibility | Best practices | SEO | Failed audits |",
         "| ---- | ----------- | ------------- | -------------- | --- | ------------------- |",
     ]
     regressions = []
-    resolved = []
     with serve_build() as base:
-        for path, known in KNOWN_ACCESSIBILITY.items():
+        for path in PAGES:
             result = audit(lighthouse, base + path, REPORTS / (path.strip("/") or "home"))
             scores = [str(round(result["categories"][key]["score"] * 100)) for key in CATEGORIES]
             failures = {key: set(failed_audits(result, key)) for key in CATEGORIES[1:]}
             ids = [f"`{item}`" for items in failures.values() for item in sorted(items)]
             summary.append("| " + " | ".join([path, *scores, ", ".join(ids) or "None"]) + " |")
-            found = failures["accessibility"]
-            regressions.extend(f"{path} {key}" for key in sorted(found - known))
-            resolved.extend(f"{path} {key}" for key in sorted(known - found))
+            regressions.extend(f"{path} {key}" for key in sorted(failures["accessibility"]))
 
     summary.extend(["", "Local scores exclude production caching, compression and external HTTPS embeds."])
-    if resolved:
-        summary.extend(["", "Remove these resolved exceptions from `scripts/check-lighthouse.py`.", ""])
-        summary.extend(f"- `{item}`" for item in resolved)
     output = "\n".join(summary) + "\n"
     print(output)
     if "GITHUB_STEP_SUMMARY" in os.environ:
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as file:
             file.write(output)
     if regressions:
-        raise SystemExit("New accessibility failures on " + ", ".join(regressions))
+        raise SystemExit("Accessibility failures on " + ", ".join(regressions))
 
 
 if __name__ == "__main__":
