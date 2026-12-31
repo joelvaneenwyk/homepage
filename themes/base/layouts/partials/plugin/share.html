@@ -1,6 +1,7 @@
 {{- $share := (.Scratch.Get "params").share | default dict -}}
 
 {{- if $share.enable -}}
+    {{- .Store.Set "hasShareButtons" true -}}
     {{- /* 001: Twitter */ -}}
     {{- if $share.Twitter -}}
         <button type="button" title="{{ T `shareOn` }} Twitter" data-sharer="twitter" data-url="{{ .Permalink }}" data-title="{{ .Title }}"{{ with .Site.Params.Social.Twitter }} data-via="{{ . }}"{{ end }}{{ with .Params.tags }} data-hashtags="{{ delimit . `,` }}"{{ end }}>

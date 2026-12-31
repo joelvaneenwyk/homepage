@@ -1,0 +1,12 @@
+{{- $avatar := .Src -}}
+<picture>
+    {{- with resources.Get $avatar -}}
+        {{- $avatar = .RelPermalink -}}
+        {{- if and (eq .ResourceType "image") (ne .MediaType.SubType "svg") -}}
+            {{- $small := .Resize "128x webp q85" -}}
+            {{- $large := .Resize "256x webp q85" -}}
+            <source type="image/webp" srcset="{{ $small.RelPermalink }} 1x, {{ $large.RelPermalink }} 2x">
+        {{- end -}}
+    {{- end -}}
+    <img src="{{ $avatar | relURL }}" alt="{{ .Alt }}" width="128" height="128">
+</picture>
