@@ -1,0 +1,10 @@
+{{- $logo := resources.Get . -}}
+{{- if and $logo (eq $logo.MediaType.SubType "png") -}}
+    {{- $small := $logo.Resize "x36" -}}
+    {{- $medium := $logo.Resize "x72" -}}
+    {{- $large := $logo.Resize "x108" -}}
+    <img class="logo" src="{{ $logo.RelPermalink }}" alt="" width="{{ $logo.Width }}" height="{{ $logo.Height }}"
+         srcset="{{ $small.RelPermalink }} 1x, {{ $medium.RelPermalink }} 2x, {{ $large.RelPermalink }} 3x">
+{{- else -}}
+    <img class="logo" src="{{ . | relURL }}" alt="">
+{{- end -}}
