@@ -169,7 +169,33 @@ class Theme {
         cssClasses: {
           noPrefix: true
         },
-        debug: true
+        debug: true,
+        templates: {
+          empty: ({
+            query
+          }) => {
+            const $query = document.createElement('span');
+            $query.className = 'search-query';
+            $query.textContent = `"${query}"`;
+            return `<div class="search-empty" role="status">${searchConfig.noResultsFound}: ${$query.outerHTML}</div>`;
+          },
+          footer: () => {
+            const {
+              searchType,
+              icon,
+              href
+            } = searchConfig.type === 'algolia' ? {
+              searchType: 'algolia',
+              icon: '<i class="fab fa-algolia fa-fw" aria-hidden="true"></i>',
+              href: 'https://www.algolia.com/'
+            } : {
+              searchType: 'Lunr.js',
+              icon: '',
+              href: 'https://lunrjs.com/'
+            };
+            return `<div class="search-footer">Search by <a href="${href}" rel="noopener noreferrer" target="_blank">${icon} ${searchType}</a></div>`;
+          }
+        }
       }, {
         name: 'search',
         source: (query, callback) => {
@@ -300,27 +326,26 @@ class Theme {
             title,
             date,
             context
-          }) => `<div><span class="suggestion-title">${title}</span><span class="suggestion-date">${date}</span></div><div class="suggestion-context">${context}</div>`,
-          empty: ({
-            query
-          }) => `<div class="search-empty">${searchConfig.noResultsFound}: <span class="search-query">"${query}"</span></div>`,
-          footer: ({}) => {
-            const {
-              searchType,
-              icon,
-              href
-            } = searchConfig.type === 'algolia' ? {
-              searchType: 'algolia',
-              icon: '<i class="fab fa-algolia fa-fw" aria-hidden="true"></i>',
-              href: 'https://www.algolia.com/'
-            } : {
-              searchType: 'Lunr.js',
-              icon: '',
-              href: 'https://lunrjs.com/'
-            };
-            return `<div class="search-footer">Search by <a href="${href}" rel="noopener noreffer" target="_blank">${icon} ${searchType}</a></div>`;
-          }
+          }) => `<div><span class="suggestion-title">${title}</span><span class="suggestion-date">${date}</span></div><div class="suggestion-context">${context}</div>`
         }
+      });
+      // Only suggestions belong in the listbox. The status and provider link are siblings.
+      const $menu = autosearch.autocomplete.getWrapper();
+      $menu.setAttribute('role', 'region');
+      $menu.setAttribute('aria-label', 'Search results');
+      const $results = $menu.querySelector('.dataset-search');
+      $results.id = `search-results-${suffix}`;
+      $results.setAttribute('role', 'listbox');
+      $results.setAttribute('aria-label', 'Search suggestions');
+      $searchInput.removeAttribute('aria-owns');
+      $searchInput.setAttribute('aria-controls', $results.id);
+      autosearch.on('autocomplete:opened autocomplete:updated', () => {
+        $results.hidden = !$results.childElementCount;
+        $searchInput.setAttribute('aria-expanded', String(!$results.hidden));
+        if ($results.hidden) $searchInput.removeAttribute('aria-activedescendant');
+      });
+      autosearch.on('autocomplete:cursorremoved', () => {
+        $searchInput.removeAttribute('aria-activedescendant');
       });
       autosearch.on('autocomplete:selected', (_event, suggestion, _dataset, _context) => {
         window.location.assign(suggestion.uri);
