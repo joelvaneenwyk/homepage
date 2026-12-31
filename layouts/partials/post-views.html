@@ -1,0 +1,11 @@
+{{- /* Individual tags and categories inherit their section unless listed separately, like Docs. */ -}}
+{{- $views := .Site.Menus.archive -}}
+{{- $active := .Section -}}
+{{- range where $views "Page" . -}}
+    {{- $active = .Identifier -}}
+{{- end -}}
+<nav class="post-views" aria-label="Browse posts">
+    {{- range $views }}
+        <a href="{{ .URL }}"{{ if eq .Identifier $active }} aria-current="location"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+</nav>

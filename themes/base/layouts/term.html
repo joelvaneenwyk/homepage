@@ -15,6 +15,7 @@
                 {{- printf "%v - %v" (T $taxonomy | default $taxonomy) .Title -}}
             {{- end -}}
         </h1>
+        {{- partial "post-views.html" . -}}
 
         {{- /* Paginate */ -}}
         {{- if .Pages -}}
