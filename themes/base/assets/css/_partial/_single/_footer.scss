@@ -1,117 +1,122 @@
-.post-footer {
-  margin-top: 3rem;
+@use "../../override" as *;
+@use "../../_mixin/index" as *;
 
-  .post-info {
-    border-bottom: 1px solid $global-border-color;
-    padding: 1rem 0 0.3rem;
+@mixin styles {
+  .post-footer {
+    margin-top: 3rem;
 
-    [theme=dark] & {
-      border-bottom: 1px solid $global-border-color-dark;
-    }
+    .post-info {
+      border-bottom: 1px solid $global-border-color;
+      padding: 1rem 0 0.3rem;
 
-    .post-info-line {
-      display: flex;
-      justify-content: space-between;
-
-      .post-info-mod {
-        font-size: 0.8em;
-        color: $global-font-secondary-color;
-
-        [theme=dark] & {
-          color: $global-font-secondary-color-dark;
-        }
-
-        @include link(false, false);
+      [theme=dark] & {
+        border-bottom: 1px solid $global-border-color-dark;
       }
 
-      .post-info-license {
-        font-size: 0.8em;
-        color: $global-font-secondary-color;
-
-        [theme=dark] & {
-          color: $global-font-secondary-color-dark;
-        }
-
-        @include link(false, false);
-      }
-
-      .post-info-md {
-        font-size: 0.8rem;
+      .post-info-line {
         display: flex;
-        flex-wrap: wrap;
-        gap: .25rem .75rem;
-        margin-inline-end: .75rem;
+        justify-content: space-between;
 
-        a {
-          white-space: nowrap;
+        .post-info-mod {
+          font-size: 0.8em;
+          color: $global-font-secondary-color;
+
+          [theme=dark] & {
+            color: $global-font-secondary-color-dark;
+          }
+
+          @include link(false, false);
         }
 
-        @include link(false, false);
-      }
+        .post-info-license {
+          font-size: 0.8em;
+          color: $global-font-secondary-color;
 
-      .post-info-share {
-        button {
-          font: inherit;
-          color: inherit;
-          background: transparent;
-          border: 0;
-          min-width: 2rem;
-          min-height: 2rem;
-          padding: 0;
-          cursor: pointer;
+          [theme=dark] & {
+            color: $global-font-secondary-color-dark;
+          }
 
-          &:hover {
-            color: $single-link-color;
-            [theme=dark] & { color: $single-link-color-dark; }
+          @include link(false, false);
+        }
+
+        .post-info-md {
+          font-size: 0.8rem;
+          display: flex;
+          flex-wrap: wrap;
+          gap: .25rem .75rem;
+          margin-inline-end: .75rem;
+
+          a {
+            white-space: nowrap;
+          }
+
+          @include link(false, false);
+        }
+
+        .post-info-share {
+          button {
+            font: inherit;
+            color: inherit;
+            background: transparent;
+            border: 0;
+            min-width: 2rem;
+            min-height: 2rem;
+            padding: 0;
+            cursor: pointer;
+
+            &:hover {
+              color: $single-link-color;
+              [theme=dark] & { color: $single-link-color-dark; }
+            }
           }
         }
       }
     }
-  }
 
-  .post-info-more {
-    padding: 0.3rem 0 1rem;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.9rem;
-  }
-
-  .post-tags {
-    max-width: 65%;
-
-    * {
-      display: inline;
-    }
-  }
-
-  .post-nav {
-    &::before,
-    &::after {
-      content: " ";
-      display: table;
+    .post-info-more {
+      padding: 0.3rem 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
     }
 
-    & a.prev,
-    & a.next {
-      font-size: 1rem;
-      font-weight: 600;
-      @include transition(all 0.3s ease-out);
+    .post-tags {
+      max-width: 65%;
+
+      * {
+        display: inline;
+      }
     }
 
-    & a.prev {
-      float: left;
-    }
+    .post-nav {
+      &::before,
+      &::after {
+        content: " ";
+        display: table;
+      }
 
-    & a.prev:hover {
-      @include transform(translateX(-4px));
-    }
+      & a.prev,
+      & a.next {
+        font-size: 1rem;
+        font-weight: 600;
+        @include transition(all 0.3s ease-out);
+      }
 
-    & a.next {
-      float: right;
-    }
+      & a.prev {
+        float: left;
+      }
 
-    & a.next:hover {
-      @include transform(translateX(4px));
+      & a.prev:hover {
+        @include transform(translateX(-4px));
+      }
+
+      & a.next {
+        float: right;
+      }
+
+      & a.next:hover {
+        @include transform(translateX(4px));
+      }
     }
   }
 }

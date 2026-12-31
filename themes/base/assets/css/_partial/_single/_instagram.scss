@@ -1,5 +1,7 @@
-iframe.instagram-media {
-  [theme=dark] & {
-    border: none !important;
+@mixin styles {
+  iframe.instagram-media {
+    [theme=dark] & {
+      border: none !important;
+    }
   }
 }

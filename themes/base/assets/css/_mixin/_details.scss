@@ -1,3 +1,5 @@
+@use "compatibility" as *;
+
 @mixin details-transition-open {
   @include transition(max-height 0.8s cubic-bezier(0, 1, 0, 1) -0.1s);
 }

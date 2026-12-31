@@ -1,3 +1,5 @@
+@use "../_mixin/index" as *;
+
 img {
   &.lazyload, &.lazyloading {
     @include object-fit(scale-down);

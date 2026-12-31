@@ -1,3 +1,6 @@
+@use "../override" as *;
+@use "../_mixin/index" as *;
+
 html {
   font-family: var(--global-font-family);
   font-weight: var(--global-font-weight);
@@ -52,10 +55,3 @@ body {
 }
 
 @include link(true, true);
-
-@import "../_partial/mask";
-@import "../_partial/img";
-@import "../_partial/icon";
-@import "../_partial/details";
-@import "../_partial/fixed-button";
-@import "../_partial/cookieconsent";
