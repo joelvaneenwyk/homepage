@@ -2,8 +2,8 @@
 title: "AppVeyor Explorations"
 date: 2016-01-27T15:58:26+08:00
 lastmod: 2016-01-27T15:58:26+08:00
-description: "Explorations into open source build systems for Windows using DosBox."
-tags: ["News", "Programming", "JavaScript"]
+description: "Building DOSBox on Windows with Visual Studio 2015 and a short AppVeyor configuration."
+tags: ["News", "Programming"]
 categories: ["News"]
 weight: 2
 draft: false

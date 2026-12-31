@@ -2,8 +2,8 @@
 title: "Website Launched"
 date: 2016-08-20T15:58:26+08:00
 lastmod: 2016-08-20T15:58:26+08:00
-description: "Finally launched the website and have the main components in place. Long time coming, but good to have something available."
-tags: ["News", "Programming", "JavaScript"]
+description: "Why a console programmer launched a site on Heroku in 2016 to experiment with web development."
+tags: ["News", "Programming", "Web"]
 categories: ["News"]
 weight: 2
 draft: false

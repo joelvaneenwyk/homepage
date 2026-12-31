@@ -2,8 +2,8 @@
 title: "GPU"
 date: 2016-01-27T15:58:26+08:00
 lastmod: 2016-01-27T15:58:26+08:00
-description: "Explorations into open source build systems for Windows using DosBox."
-tags: ["News", "Programming", "JavaScript"]
+description: "Could one ray tracer run on Xbox One, PlayStation 4 and PC? Notes on CUDA, OpenCL and NVIDIA OptiX."
+tags: ["News", "Programming"]
 categories: ["News"]
 weight: 2
 draft: false

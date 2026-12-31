@@ -3,7 +3,7 @@ title: "Deep Learning"
 date: 2016-01-27T15:58:26+08:00
 lastmod: 2016-01-27T15:58:26+08:00
 description: "A 2016 note on why Python could not import Caffe on Windows and which directory belonged on PYTHONPATH."
-tags: ["News", "Programming", "JavaScript"]
+tags: ["News", "Programming"]
 categories: ["News"]
 weight: 2
 draft: false
