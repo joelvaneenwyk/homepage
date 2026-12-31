@@ -1,7 +1,8 @@
 // Keep Hugo's standalone builds usable while auditing the browser files via Yarn.
-import { existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
+import postcss from 'postcss';
 
 const require = createRequire(import.meta.url);
 const root = resolve(import.meta.dirname, '..');
@@ -22,6 +23,48 @@ for (const [, slug] of [
   if (!icons.has(slug + '.svg')) {
     throw new Error('Missing Simple Icon: ' + slug + '.svg. See assets/lib/simple-icons/README.md.');
   }
+}
+
+// Collect literal classes from the source, including controls created after page load.
+// Do not depend on an existing Hugo build or discard icons for disabled social links.
+const site = resolve(root, '../..');
+const classes = new Set();
+const sources = [
+  'hugo.toml',
+  'config/**/*.toml',
+  'content/**/*.{md,html}',
+  'layouts/**/*.html',
+  'assets/**/*.{js,css,scss}',
+  'themes/base/layouts/**/*.html',
+  'themes/base/src/js/**/*.js',
+  'themes/base/assets/data/social.yml'
+];
+for (const file of globSync(sources, { cwd: site })) {
+  const source = readFileSync(join(site, file), 'utf8');
+  for (const name of source.match(/\b(?:fa-|animate__)[\w-]+/g) || []) classes.add(name);
+}
+
+function subsetIcons(data) {
+  const css = postcss.parse(data);
+  // Glyphs can have aliases. Keep the entire rule when any alias is used.
+  css.walkDecls('--fa', ({ parent }) => {
+    if (!parent.selectors.some(selector => classes.has(selector.slice(1)))) parent.remove();
+  });
+  return Buffer.from(css.toString());
+}
+
+function subsetAnimations(data) {
+  const css = postcss.parse(data);
+  const names = new Set();
+  // Keep the shared timing, print and reduced-motion rules intact.
+  css.walkDecls('animation-name', ({ parent, value }) => {
+    if (classes.has('animate__' + value)) names.add(value);
+    else parent.remove();
+  });
+  css.walkAtRules(/^(?:-webkit-)?keyframes$/, rule => {
+    if (!names.has(rule.params)) rule.remove();
+  });
+  return Buffer.from(css.toString());
 }
 
 const files = {
@@ -72,7 +115,10 @@ for (const [name, entries] of Object.entries(files)) {
     throw new Error(`Install the locked version of ${name} first`);
   }
   for (const [from, to] of Object.entries(entries)) {
-    sync(assets + to, readFileSync(join(source, from)));
+    let data = readFileSync(join(source, from));
+    if (name === 'animate.css') data = subsetAnimations(data);
+    if (name === '@fortawesome/fontawesome-free') data = subsetIcons(data);
+    sync(assets + to, data);
   }
   const fonts = name === 'katex' ? 'dist/fonts' : name === '@fortawesome/fontawesome-free' ? 'webfonts' : null;
   if (fonts) {
