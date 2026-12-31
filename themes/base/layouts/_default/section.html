@@ -6,8 +6,11 @@
     <div class="page archive">
         {{- /* Title */ -}}
         <h1 class="single-title animate__animated animate__pulse animate__faster">
-            {{- .Params.Title | default (T .Section) | default .Section | dict "Some" | T "allSome" -}}
+            {{- .Params.Title | default (T .Section) | default .Section -}}
         </h1>
+        {{- if eq .Section "posts" -}}
+            {{- partial "post-views.html" . -}}
+        {{- end -}}
 
         {{- /* Paginate */ -}}
         {{- if .Pages -}}

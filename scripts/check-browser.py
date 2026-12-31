@@ -29,6 +29,14 @@ def serve_build(route, root, base):
     route.fulfill(path=path)
 
 
+def check_main_links(header):
+    links = header.get_by_role("link")
+    names = ["Home", "Posts", "About", "GitHub"]
+    expect(links).to_have_count(len(names))
+    for index, name in enumerate(names):
+        expect(links.nth(index)).to_have_accessible_name(name)
+
+
 def check_site(browser, directory, base):
     print(f"Testing {directory} at {base}", flush=True)
     root = Path(directory).resolve(strict=True)
@@ -40,6 +48,27 @@ def check_site(browser, directory, base):
     expect(portrait).to_be_visible()
     if not portrait.evaluate("img => img.naturalWidth >= img.width"):
         raise AssertionError(f"About portrait missing or showing a placeholder at {base}")
+    # Archive views are ordinary links and must work without JavaScript.
+    static.goto(base + "posts/")
+    views = static.get_by_role("navigation", name="Browse posts")
+    expect(views.get_by_role("link")).to_have_text(["All posts", "Tags", "Categories", "Docs"])
+    if static.evaluate("document.documentElement.scrollWidth > window.innerWidth"):
+        raise AssertionError(f"Posts overflows a 320px viewport at {base}")
+    views.get_by_role("link", name="Tags", exact=True).click()
+    expect(static).to_have_url(base + "tags/")
+    static.get_by_role("link", name=re.compile("^Programming ")).click()
+    expect(static).to_have_url(base + "tags/programming/")
+    expect(views.locator("[aria-current]")).to_have_text("Tags")
+    views.get_by_role("link", name="Categories").click()
+    expect(static).to_have_url(base + "categories/")
+    static.get_by_role("link", name=re.compile("^News ")).click()
+    expect(static).to_have_url(base + "categories/news/")
+    expect(views.locator("[aria-current]")).to_have_text("Categories")
+    views.get_by_role("link", name="All posts").click()
+    expect(static).to_have_url(base + "posts/")
+    static.get_by_role("link", name="Page 2", exact=True).click()
+    expect(static).to_have_url(base + "posts/page/2/")
+    expect(views.locator("[aria-current]")).to_have_text("All posts")
     static.close()
 
     page = browser.new_page(viewport={"width": 1366, "height": 900}, service_workers="block")
@@ -53,6 +82,8 @@ def check_site(browser, directory, base):
     page.goto(base)
     optional_scripts = 'script[src*="/lazysizes/"], script[src*="/clipboard/"], script[src*="/sharer/"]'
     expect(page.locator(optional_scripts)).to_have_count(0)
+    header = page.get_by_role("navigation", name="Main", exact=True)
+    check_main_links(header)
     page.locator("#search-toggle-desktop").click()
     page.get_by_role("combobox", name="Search this site").fill("Emscripten")
     page.locator(".suggestion-title").filter(has_text="Emscripten").first.click()
@@ -80,14 +111,15 @@ def check_site(browser, directory, base):
         raise AssertionError(f"Home overflows a 360px viewport at {base}")
 
     menu = page.get_by_role("button", name="Menu")
-    docs = page.get_by_role("link", name="Docs", exact=True)
+    posts = header.get_by_role("link", name="Posts", exact=True)
     expect(menu).to_have_attribute("aria-expanded", "false")
     menu.press("Enter")
     expect(menu).to_have_attribute("aria-expanded", "true")
-    expect(docs).to_be_visible()
+    check_main_links(header)
+    expect(posts).to_be_visible()
     menu.press("Space")
     expect(menu).to_have_attribute("aria-expanded", "false")
-    expect(docs).to_be_hidden()
+    expect(posts).to_be_hidden()
 
     menu.click()
     search = page.get_by_role("combobox", name="Search this site")
@@ -110,8 +142,13 @@ def check_site(browser, directory, base):
     expect(menu).to_have_attribute("aria-expanded", "false")
 
     menu.click()
-    docs.click()
+    posts.click()
+    expect(page).to_have_url(base + "posts/")
+    views = page.get_by_role("navigation", name="Browse posts")
+    expect(views.locator("[aria-current]")).to_have_text("All posts")
+    views.get_by_role("link", name="Docs").press("Enter")
     expect(page).to_have_url(base + "categories/documentation/")
+    expect(views.locator("[aria-current]")).to_have_text("Docs")
     page.get_by_role("link", name=re.compile("Incident report", re.I)).click()
     expect(page).to_have_url(base + "when-www-stopped-working/")
     expect(page.get_by_role("heading", level=1)).to_contain_text("Incident report")

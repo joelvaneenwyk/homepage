@@ -1,0 +1,11 @@
+{{- $inPosts := or (eq .Section "posts") (eq .Kind "taxonomy" "term") (eq .Type "incident") -}}
+{{- range .Site.Menus.main -}}
+    {{- $current := $.IsMenuCurrent "main" . -}}
+    {{- $parent := and $inPosts (eq .Identifier "posts") -}}
+    <a class="menu-item{{ if or $current $parent }} active{{ end }}" href="{{ .URL }}"
+       {{- if $current }} aria-current="page"{{ else if $parent }} aria-current="location"{{ end }}
+       {{- with .Title }} title="{{ . }}"{{ end }}
+       {{- if (urls.Parse .URL).Host }} rel="noopener noreferrer" target="_blank"{{ end }}>
+        {{- .Pre | safeHTML }}{{ .Name }}{{ .Post | safeHTML -}}
+    </a>
+{{- end -}}

@@ -14,11 +14,9 @@
             {{- end -}}
             {{- if $showNumber -}}
                 <li class="page-item {{ if eq . $.Paginator }}active{{ end }}">
-                    <span class="page-link">
-                        <a href="{{ .URL }}" aria-label="Page {{ .PageNumber }}"{{ if eq . $.Paginator }} aria-current="page"{{ end }}>
-                            {{- .PageNumber -}}
-                        </a>
-                    </span>
+                    <a class="page-link" href="{{ .URL }}" aria-label="Page {{ .PageNumber }}"{{ if eq . $.Paginator }} aria-current="page"{{ end }}>
+                        {{- .PageNumber -}}
+                    </a>
                 </li>
             {{- else if ($.Scratch.Get "paginator.shouldEllipse") -}}
                 <li class="page-item ">

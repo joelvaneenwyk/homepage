@@ -1,11 +1,9 @@
-@use "../_partial/_archive/terms";
-@use "../_partial/_archive/tags";
+@use "../override" as *;
 
 .archive {
   .single-title {
     font-size: 1.5rem;
-    margin-block: .83em;
-    text-align: right;
+    margin-block: .83em .25rem;
   }
 
   .group-title {
@@ -13,6 +11,69 @@
     margin: 1.5rem 0 1rem;
   }
 
-  @include terms.styles;
-  @include tags.styles;
+  .archive-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .archive-filters a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    border-bottom: 1px solid $global-border-color;
+
+    [theme=dark] & { border-color: $global-border-color-dark; }
+
+    &:hover span:first-child, &:focus-visible span:first-child {
+      text-decoration: underline;
+      text-underline-offset: .16em;
+    }
+  }
+
+  .filter-count {
+    white-space: nowrap;
+    font-size: .875rem;
+  }
+
+  .archive-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    box-sizing: border-box;
+    margin: .25rem 0 .25rem 1.5rem;
+  }
+
+  .archive-item-link {
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    &:hover {
+      color: $global-link-hover-color;
+      background-color: transparent;
+    }
+
+    [theme=dark] & {
+      color: $global-link-color-dark;
+
+      &:hover {
+        color: $global-link-hover-color-dark;
+      }
+    }
+  }
+
+  .archive-item-date {
+    flex: 0 0 5em;
+    text-align: right;
+  }
+
+  .archive-item-date, .filter-count {
+    color: $global-font-secondary-color;
+
+    [theme=dark] & {
+      color: $global-font-secondary-color-dark;
+    }
+  }
 }
