@@ -1,22 +1,31 @@
 # Mail routing review
 
-December 28, 2026 · [Issue #198](https://github.com/joelvaneenwyk/homepage/issues/198) · Read-only review
+December 28, 2026 · Updated December 31, 2026 · [Issue #198](https://github.com/joelvaneenwyk/homepage/issues/198)
 
-**No mail records changed.** The web repair left the existing mail route and sender policy intact. The remaining decision is whether to move inbound forwarding to a free service. No account was created, no messages were sent and no provider change was made.
+**Restore incoming mail first.** Keep the direct Gmail links on Home and Contact until forwarding works end to end. The [site checks](../../scripts/check-site.py) verify that both pages point to the same direct inbox on each build. They run offline and cannot verify delivery.
 
-## What was checked
+## What the review established
 
-The authoritative Azure DNS zone and two public resolvers agreed on the inbound MX records and the published SPF policy. The services named by those records differ. This can be intentional because a domain can receive mail through one provider and send through another. DNS alone cannot establish whether a particular address forwards successfully or which senders are still in use.
+- **December 28.** The authoritative Azure DNS zone and two public resolvers agreed on the incoming mail servers (MX) and sender policy (SPF). The MX and apex TXT record versions stayed identical through [the web repair](https://github.com/joelvaneenwyk/homepage/issues/191).
+- **December 31.** Google Public DNS and Cloudflare still returned two GoDaddy MX records and one SPF policy referencing Google. Neither returned a DMARC record at `_dmarc`. Receiving and sending can use different providers. These records cannot confirm a working forward or an active sender.
+- **Delivery remains unverified.** Historical forwarding was confirmed privately. The review found no current outbound sample to verify sender authentication. Home and Contact on both live sites still link directly to the same inbox. No account, forward, DNS record or public address changed. No test mail was sent.
 
-The MX and apex TXT record versions were identical before and after [the web repair](https://github.com/joelvaneenwyk/homepage/issues/191). Current forwarding entitlements and end-to-end delivery remain unverified. No current outbound sample was available to validate SPF and DKIM alignment. Those checks belong in a private review.
+## Restore and verify forwarding privately
 
-## A no-cost option
+1. Check [My Products](https://account.godaddy.com/products/) for an active **Email Forwarding** product. GoDaddy [retired credits bundled with domain purchases](https://www.godaddy.com/help/create-edit-or-delete-forwards-with-email-forwarding-42254). A registered domain alone does not establish eligibility.
+2. If active, open **Forwards** in the [Email & Office Dashboard](https://productivity.godaddy.com/). Verify the intended alias and ownership of its destination before sending anything. If a rule is missing or wrong, get approval to restore that rule. Leave matching MX records alone.
+3. With permission, send a uniquely labeled, non-sensitive test from an independent account to each intended alias. [Sending from the destination itself can hide a forwarded copy](https://improvmx.com/guides/testing-forwarding-same-gmail-account/). Confirm receipt, delivery time and spam placement. Check the reply address before replying. If delivery fails, inspect the bounce or forwarding log privately.
+4. Keep the direct contact link until delivery succeeds. Address any change to the public address in a separate review. Receiving a forward does not enable sending from the domain.
 
-[ImprovMX's free tier](https://improvmx.com/pricing/) lists one domain, 25 aliases and 500 forwarded messages per day at the time of review. It can forward to an existing inbox while registration and authoritative DNS stay where they are. The forwarding service would process inbound mail. [Sending as the domain](https://improvmx.com/guides/forwarding-vs-smtp/) is a separate capability. Ordinary replies would use the destination account's address.
+## Sender policy
 
-## Checking availability privately
+Preserve the current SPF record during recovery. Before enabling outbound mail, confirm the authorized services privately. For each service, inspect the receiving provider's authentication results on a real message. Check the SPF result and envelope domain, the DKIM result and signing domain, and alignment with the visible From domain. A forwarded message from a third party cannot validate this domain's sending setup.
 
-The registrar's domain portfolio confirms registration. Use the [GoDaddy Forwards dashboard](https://www.godaddy.com/help/create-edit-or-delete-forwards-with-email-forwarding-42254) to check forwarding credits and active rules. The documented [GoDaddy MCP email tools](https://developer.godaddy.com/en/docs/api-users/mcp/tools/email) check mailbox eligibility, which does not establish whether a forwarding rule exists.
+For [DMARC](https://www.rfc-editor.org/rfc/rfc9989.html), start with monitoring only (`p=none`) once an approved, private aggregate-report destination (`rua`) is working. Review the sources and investigate unexpected failures before considering quarantine or rejection. Publishing a policy requires separate approval.
+
+## If the existing service is unavailable
+
+One fallback is [ImprovMX forwarding](https://improvmx.com/pricing/). It would process inbound mail. [Sending as the domain](https://improvmx.com/guides/forwarding-vs-smtp/) is a separate capability.
 
 If ImprovMX is selected, its [official CLI](https://github.com/improvmx/cli) supports two read-only checks after authentication. Run them privately for the configured domain. The alias list contains destinations and should stay out of CI logs.
 
@@ -25,12 +34,9 @@ improvmx alias list example.com
 improvmx domain check example.com
 ```
 
-## Before any migration
-
 1. Confirm the complete alias inventory and intended recipients privately. Check existing forwards and any catch-all rule to avoid dropping mail. Get approval for the provider and the routing change.
 2. Verify the destination and prepare explicit aliases. ImprovMX [creates a catch-all by default](https://improvmx.com/guides/catchall-wildcard-aliases/). Remove that new wildcard before switching traffic if only named addresses should receive mail. Keep a private copy of the current mail records and retain the old service through the transition.
-3. Compare the provider's [DNS requirements](https://improvmx.com/guides/generic-dns-configuration/) with the authorized senders. Maintain a single SPF policy and preserve unrelated TXT records. Do not infer sender authorization from the MX targets.
-4. After an approved cutover, verify the public answers and test each alias from an independent account. Check delivery and reply identity privately. Restore the prior mail route if delivery fails.
-5. If the domain sends mail, inspect a real received message from each authorized sender for SPF, DKIM and alignment with the visible From domain. Start [DMARC monitoring](https://learn.microsoft.com/en-us/microsoft-365/security/office-365-security/use-dmarc-to-validate-email?view=o365-worldwide) with `p=none` and a verified aggregate-report destination before considering enforcement.
+3. Compare the provider's [DNS requirements](https://improvmx.com/guides/generic-dns-configuration/) and [bounce handling](https://improvmx.com/guides/why-does-improvmx-need-spf/) with the authorized senders. Maintain a single SPF policy and preserve unrelated TXT and web records.
+4. After an approved cutover, verify the public answers and repeat the delivery test. If the new route fails, restore the saved records and recheck delivery. Restoring records cannot reactivate an expired account.
 
 Keep mailbox names, destinations, raw headers, report contents and account identifiers out of the repository. Record only the outcome of the checks in the public issue.

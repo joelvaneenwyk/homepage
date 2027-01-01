@@ -17,6 +17,7 @@ to Azure Static Web Apps and GitHub Pages after the build and dependency checks 
 
 - **Home** — Edit the [profile and navigation](config/_default/languages.toml) or [featured projects](content/_index.md).
 - **About** — Update [experience, talks and credits](content/about/index.md).
+- **Contact** — Home and [Contact](content/contact/index.md) share the email address in [the profile](config/_default/languages.toml). Keep the direct address until [domain forwarding](docs/reports/2026-12-28-mail-routing.md) passes a delivery test.
 - **Posts** — Add Markdown under [content/posts](content/posts/). Readers can browse by tag or category, or select Docs from the [archive navigation](layouts/partials/post-views.html). The [recent posts list](layouts/shortcodes/recent-posts.html) updates automatically.
 - **Docs** — See the [incident report](content/when-www-stopped-working/index.en.md) for an example of a standalone page. Set `showInRecent: true` to include a document in the three newest items on Home while keeping it out of the blog archive and RSS feeds.
 - **Design** — Edit [site styles](assets/css/_custom.scss) and keep images and other static files in [static](static/).
