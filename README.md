@@ -13,6 +13,18 @@ checks for both the custom domain and the [GitHub Pages mirror](https://joelvane
 On a push to `main`, [GitHub Actions](.github/workflows/azure-static-web-apps-agreeable-bush-057d1041e.yml) publishes the verified builds
 to Azure Static Web Apps and GitHub Pages after the build and dependency checks pass.
 
+### Review a pull request
+
+Open the Azure bot’s preview link in the PR conversation, or use the Home and
+About links in the workflow summary. Each successful build on a branch in this
+repository refreshes the same public preview until the PR closes or merges.
+The preview requests no indexing. Anyone with the link can still view it.
+
+Azure’s [free plan](https://learn.microsoft.com/en-us/azure/static-web-apps/quotas)
+allows three simultaneous previews. If the slots are full, close an old PR
+and rerun the preview job. Fork and Dependabot PRs still get the downloadable
+`website` artifact without receiving deployment credentials.
+
 ## Editing the site
 
 - **Home** — Edit the [profile and navigation](config/_default/languages.toml) or [featured projects](content/_index.md).

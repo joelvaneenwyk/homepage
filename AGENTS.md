@@ -35,4 +35,6 @@ focused on one issue and explain what you verified.
   [development tools checks](README.md#development-tools) using the pinned Yarn version.
   Review generated diffs and keep unrelated lockfile changes out.
 - Report checks you could not run. Use signed commits when available. PRs validate
-  the builds. Publishing runs on pushes to `main`.
+  the builds. For site changes, verify the Azure preview and include the link
+  in the review handoff. If unavailable, explain why and point to the build
+  artifact. Only pushes to `main` publish the production site.
