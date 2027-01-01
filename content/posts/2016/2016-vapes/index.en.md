@@ -6,7 +6,9 @@ description: "A short list of personal bookmarks from January 2016."
 tags: ["News"]
 categories: ["News"]
 weight: 2
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 toc:
   auto: false
 ---

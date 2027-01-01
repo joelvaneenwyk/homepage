@@ -1,7 +1,9 @@
 ---
 title: 'Eye candy!!'
 date: 2005-09-15T20:16:00.000-07:00
-draft: false
+private: true
+draft: true
+build: {list: never, render: never, publishResources: false}
 ---
 
 First off, everyone who hasn't yet seen the new Harry Potter trailer MUST go see it: [Trailer](http://movies.aol.com/movie_exclusive_harry_potter_goblet_clip/trailer_extra_large). Looks like it's going to be another awesome movie! Sure it may not be better than the book, but that's to be expected. :)

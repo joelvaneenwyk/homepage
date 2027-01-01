@@ -18,7 +18,10 @@ focused on one issue and explain what you verified.
   `themes/base/src/js/` and regenerate the bundle with `corepack yarn build:theme:babel`.
   Use the theme's sync or build scripts for vendored assets.
 - Keep generated site output in `dist/` out of commits. This repository is public.
-  A draft flag hides a page from normal builds, but its source remains public.
+  For posts marked `private: true`, keep `draft: true` and
+  `build: {list: never, render: never, publishResources: false}` together.
+  Hugo's build options keep them out of draft previews too. Anyone can still
+  read the source on GitHub. Keep confidential material outside this repository.
   Leave visibility and authorship unchanged unless explicitly requested.
 
 ## Before opening a PR

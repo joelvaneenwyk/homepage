@@ -1,2 +1,5 @@
 # Keep live reload and unversioned preview assets out of the production build.
 publishDir = "dist/preview"
+
+# Drop stale pages when a post leaves the public archive.
+cleanDestinationDir = true
