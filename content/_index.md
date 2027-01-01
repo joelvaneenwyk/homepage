@@ -3,9 +3,9 @@ title = "Joel Van Eenwyk"
 description = "I’m Joel Van Eenwyk, a freelance software engineer in Portland, Oregon. I build developer tools and work on game engines and real-time physics."
 +++
 
-I got into 3D because I wanted to work in film. I ended up teaching people how to make games, then making them myself. After working on *Tomb Raider*, I wanted to see how other studios built their engines. That’s what took me to Havok, where I got to work with Bungie on *Destiny*.
+I got into 3D because I wanted to work in film. I ended up teaching people how to make games, then making them myself. At Buzz Monkey, I went from helping with a PlayStation 2 port to leading engineering on *The Tomb Raider Trilogy* for PS3. I joined Havok to see how other studios built their engines. That’s how I got to work with Bungie on *Destiny*.
 
-[From 3D Buzz to Microsoft Mesh]({{< relref "/about" >}}) · [Get in touch]({{< relref "/contact" >}})
+[My story]({{< relref "/about" >}}) · [Game credits on MobyGames](https://www.mobygames.com/person/231132/joel-van-eenwyk/) · [Get in touch]({{< relref "/contact" >}})
 
 ## Selected projects {#active-projects}
 

@@ -8,11 +8,17 @@ comment = false
 
 I took a four-week class in Maya because I wanted to work in film. I ended up writing a book about level design with my teacher.
 
-That teacher was Jason “Buzz” Busby. At 3D Buzz, I helped make the training videos for *Unreal Tournament 2004*. Jason, Zak Parrish and I wrote [*Mastering Unreal Technology: The Art of Level Design*](https://www.informit.com/store/mastering-unreal-technology-the-art-of-level-design-9780672326929).
+That teacher was Jason “Buzz” Busby. At 3D Buzz, I helped make the training videos for [*Unreal Tournament 2004*](https://www.mobygames.com/game/12485/unreal-tournament-2004-dvd-special-edition/credits/windows/). Jason, Zak Parrish and I wrote [*Mastering Unreal Technology: The Art of Level Design*](https://www.informit.com/store/mastering-unreal-technology-the-art-of-level-design-9780672326929).
 
-A few years later, I was writing tools for artists who used Maya and 3ds Max every day. That was at Buzz Monkey Software, the Oregon game studio Zynga later acquired. I also ported games to Wii and PlayStation and was lead engineer on *The Tomb Raider Trilogy* for PlayStation 3.
+## From a PS2 port to leading a PS3 project
+
+My first assignment at Buzz Monkey Software was helping port a game to the PlayStation 2. A few years later, I was the lead engineer on [*The Tomb Raider Trilogy* for PlayStation 3](https://www.mobygames.com/game/50967/the-tomb-raider-trilogy/credits/ps3/).
+
+I spent a lot of time with Sony’s development kits and debugger. I got especially comfortable writing code for the PS3’s Synergistic Processing Units (SPUs), specialized processors that could work in parallel. I also found myself back in Maya, this time writing tools for the artists on our team.
 
 ## Why I joined Havok
+
+While Zynga was acquiring Buzz Monkey, I interviewed with them and had the option to stay. I chose to join Havok before the deal closed.
 
 I love game engines. Show me how one studio solved a problem and I want to see how a dozen others tackled it. At Havok, that was the job.
 
@@ -62,17 +68,19 @@ If you’re working on an engine integration, a developer tool or a particularly
 * Aug 2006 - Dec 2006: TA at the [University of Kansas](https://www.ku.edu/)
 * 2003 - 2004: 3D Buzz, Software engineer and educator
 
-### Achievements
+### Game credits and publications {#achievements}
+
+[My credits on MobyGames](https://www.mobygames.com/person/231132/joel-van-eenwyk/) include the training videos I worked on at 3D Buzz as well as the games I helped ship.
 
 * 2012: [Destiny](https://www.xbox.com/en-us/games/store/destiny/c2jqrc2c49b0) [Bungie]
 * 2012: [Spec Ops: The Line](https://blog.playstation.com/2010/07/07/e3-encounters-spec-ops-the-line-for-ps3/) (PS3) [2K Games]
 * 2012: [Rinth Island](https://www.pocketgamer.com/rinth-island/) (iOS, Facebook) [Buzz Monkey Software, Chillingo]
-* 2010: [The Tomb Raider Trilogy](https://blog.playstation.com/2011/01/06/the-tomb-raider-trilogy-hd-exclusively-on-ps3-march-22nd/) (PS3)
+* 2010: [The Tomb Raider Trilogy](https://blog.playstation.com/2011/01/06/the-tomb-raider-trilogy-hd-exclusively-on-ps3-march-22nd/) (PS3, lead engineer)
 * 2010: [ESPNU College Town](https://espnpressroom.com/press-release/playdom-and-espn-games-debut-espnu-college-town/) (Facebook)
 * 2010: [Tony Hawk: RIDE 2](https://www.gamepressure.com/games/tony-hawk-shred/z52c0) (PS3/360 and Wii)
 * 2009: [Tony Hawk: RIDE](https://www.gamepressure.com/games/tony-hawk-ride/z6a32) (PS3 and Wii)
-* 2008: [Tomb Raider: Underworld](https://www.tombraider.com/products/games/tomb-raider-underworld) (PS2 and Wii)
-* 2004: [Unreal Tournament 2004](https://www.gamepressure.com/games/unreal-tournament-2004/za133c) (PC)
+* 2008: [Tomb Raider: Underworld](https://www.tombraider.com/products/games/tomb-raider-underworld) ([PS2](https://www.mobygames.com/game/37816/tomb-raider-underworld/credits/ps2/) and Wii)
+* 2004: [Unreal Tournament 2004](https://www.gamepressure.com/games/unreal-tournament-2004/za133c) (PC, 3D Buzz instructor)
 * 2004: Co-author of [Mastering Unreal Technology: The Art of Level Design](https://www.informit.com/store/mastering-unreal-technology-the-art-of-level-design-9780672326929)
 
 ### Education
