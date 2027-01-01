@@ -1,17 +1,21 @@
 +++
 title = "Joel Van Eenwyk"
-description = "I build developer tools and work on real-time physics in Portland, Oregon. Here are selected projects and recent posts."
+description = "I’m Joel Van Eenwyk, a freelance software engineer in Portland, Oregon. I build developer tools and work on game engines and real-time physics."
 +++
+
+I got into 3D because I wanted to work in film. I ended up teaching people how to make games, then making them myself. After working on *Tomb Raider*, I wanted to see how other studios built their engines. That’s what took me to Havok, where I got to work with Bungie on *Destiny*.
+
+[From 3D Buzz to Microsoft Mesh]({{< relref "/about" >}}) · [Get in touch]({{< relref "/contact" >}})
 
 ## Selected projects {#active-projects}
 
-* [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/)
-
-  Why does a console window flash when a Python app opens on Windows? Compare 20 launch methods across two versions of uv.
-
 * [Physics Engine Evaluation Lab](https://github.com/physics-playground/PEEL)
 
-  Compare physics engines on the same tests. My build changes bring PhysX and Jolt into one solution.
+  How do two physics engines handle the same scene? I brought PhysX and Jolt into one build so you can run the same tests on both.
+
+* [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/)
+
+  Why does a console window flash when a Python app opens on Windows? I tested 20 ways to launch one across two versions of uv.
 
 * [Speedtest Analyzer](https://github.com/joelvaneenwyk/speedtest-analyzer)
 
@@ -25,4 +29,4 @@ description = "I build developer tools and work on real-time physics in Portland
 
 {{< recent-posts >}}
 
-[All posts]({{< relref "/posts" >}}) · [More about me]({{< relref "/about" >}})
+[All posts]({{< relref "/posts" >}})

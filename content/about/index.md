@@ -1,20 +1,40 @@
 +++
 title = "About"
-description = "Joel Van Eenwyk’s engineering and product work at Microsoft, Havok and Buzz Monkey Software."
+description = "How I went from teaching game development at 3D Buzz to working with Bungie on Destiny, bringing Havok Physics to Unity and freelancing in Portland."
 comment = false
 +++
 
 {{< portrait >}}
 
-I’m a software engineer in Portland, Oregon. I’ve ported games to consoles, built tools for artists and helped game studios integrate [Havok Physics](https://unity.com/blog/engine-platform/havok-physics-now-supported-for-production). At Microsoft, I moved from field engineering into program management.
+I took a four-week class in Maya because I wanted to work in film. I ended up writing a book about level design with my teacher.
 
-I like turning hard-to-reproduce bugs into small, repeatable tests.
+That teacher was Jason “Buzz” Busby. At 3D Buzz, I helped make the training videos for *Unreal Tournament 2004*. Jason, Zak Parrish and I wrote [*Mastering Unreal Technology: The Art of Level Design*](https://www.informit.com/store/mastering-unreal-technology-the-art-of-level-design-9780672326929).
+
+A few years later, I was writing tools for artists who used Maya and 3ds Max every day. That was at Buzz Monkey Software, the Oregon game studio Zynga later acquired. I also ported games to Wii and PlayStation and was lead engineer on *The Tomb Raider Trilogy* for PlayStation 3.
+
+## Why I joined Havok
+
+I love game engines. Show me how one studio solved a problem and I want to see how a dozen others tackled it. At Havok, that was the job.
+
+I helped game teams integrate Havok Physics into their engines. One of those teams was Bungie, where I worked on *Destiny* under contract through Havok. A big part of integration work was figuring out where a problem lived. Was it in the game, the simulation or the code connecting them?
+
+When Microsoft acquired Havok, I stayed with the team. I managed engineers across Europe, Japan and North America, and used what we learned from studios to help decide what Havok should build next.
+
+For years, Unity developers had to build their own Havok integrations. I helped bring [Havok Physics to Unity](https://unity.com/blog/engine-platform/havok-physics-now-supported-for-production) so teams could switch between Unity Physics and Havok Physics without rebuilding their scenes.
+
+I got to work with Unity from the other side when I joined [Microsoft Mesh](https://devblogs.microsoft.com/microsoft365dev/building-immersive-experiences-with-microsoft-mesh/) as a Principal Program Manager. Our toolkit let people use Unity to build shared 3D spaces where they could meet and work together.
+
+## What I do now
+
+I’m a freelance software engineer in Portland, Oregon, where I build developer tools. I still love taking a bug that’s hard to reproduce and whittling it down to a small test anyone on the team can run.
+
+If you’re working on an engine integration, a developer tool or a particularly stubborn bug, [get in touch]({{< relref "/contact" >}}).
 
 ## Projects and talks
 
 * In [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/), I compared 20 ways to launch a Windows app across two versions of [uv](https://docs.astral.sh/uv/) to find out when a console window appears.
 * I worked on making the [Physics Engine Evaluation Lab (PEEL)](https://github.com/physics-playground/PEEL) easier to build and run so you can compare physics engines using the same tests.
-* My [Unity talk](https://www.youtube.com/watch?v=TPIIT6SK9vA) covers Unity and Havok Physics for DOTS-based projects.
+* In [Unity and Havok Physics for DOTS-based projects](https://www.youtube.com/watch?v=TPIIT6SK9vA), Shawn McClelland and I explain how our teams worked together on the integration.
 
 ## Résumé
 
@@ -28,6 +48,7 @@ I like turning hard-to-reproduce bugs into small, repeatable tests.
 
 ### Experience
 
+* Present — Freelance software engineer, Portland, Oregon
 * Dec 2023 - Dec 2024: Microsoft, Principal Program Manager, [Microsoft Mesh](https://devblogs.microsoft.com/microsoft365dev/building-immersive-experiences-with-microsoft-mesh/)
 * Oct 2015 - Dec 2023: Microsoft, Principal Field Application Engineer
   * Managed a team across Europe, Japan and North America.
