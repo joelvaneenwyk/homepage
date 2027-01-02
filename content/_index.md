@@ -1,6 +1,6 @@
 +++
 title = "Joel Van Eenwyk"
-description = "I’m Joel Van Eenwyk, a freelance software engineer in Portland, Oregon. I build developer tools and work on game engines and real-time physics."
+description = "I’m Joel Van Eenwyk, a freelance software engineer in Portland, Oregon. I build developer tools and maintain legacy software, including PROFIT Trader."
 +++
 
 I got into 3D because I wanted to work in film. I ended up teaching people how to make games, then making them myself. At Buzz Monkey, I went from helping with a PlayStation 2 port to leading engineering on *The Tomb Raider Trilogy* for PS3. I joined Havok to see how other studios built their engines. That’s how I got to work with Bungie on *Destiny*.
@@ -9,9 +9,9 @@ I got into 3D because I wanted to work in film. I ended up teaching people how t
 
 ## Selected projects {#active-projects}
 
-* [Physics Engine Evaluation Lab](https://github.com/physics-playground/PEEL)
+* [PROFIT Trader]({{< relref "/about" >}}#what-i-do-now)
 
-  How do two physics engines handle the same scene? I brought PhysX and Jolt into one build so you can run the same tests on both.
+  I use GitHub Copilot to help maintain a tool for creating custom stock indicators. Building it still requires Visual Basic 6 and Windows 7.
 
 * [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/)
 

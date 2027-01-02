@@ -7,7 +7,7 @@ pagination.pagerSize = 12
 copyright = "This work is licensed under an MIT License."
 
 [en.params]
-description = "Joel Van Eenwyk is a freelance software engineer in Portland, Oregon, working on developer tools, game engines and real-time physics."
+description = "Joel Van Eenwyk is a freelance software engineer in Portland, Oregon. He builds developer tools and maintains legacy software, including PROFIT Trader."
 keywords = ["Joel Van Eenwyk", "developer tools", "real-time physics", "Havok"]
 
 [en.params.app]
@@ -36,7 +36,7 @@ enable = true
 gravatarEmail = ""
 avatarURL = "images/avatar.jpg"
 title = "Joel Van Eenwyk"
-subtitle = "I’m a freelance software engineer in Portland, Oregon. I build developer tools and work on game engines and real-time physics."
+subtitle = "I’m a freelance software engineer in Portland, Oregon. I build developer tools and maintain legacy software."
 typeit = false
 social = true
 disclaimer = ""

@@ -24,6 +24,8 @@ I love game engines. Show me how one studio solved a problem and I want to see h
 
 I helped game teams integrate Havok Physics into their engines. One of those teams was Bungie, where I worked on *Destiny* under contract through Havok. A big part of integration work was figuring out where a problem lived. Was it in the game, the simulation or the code connecting them?
 
+During my Havok years, I also worked on [Physics Engine Evaluation Lab (PEEL)](https://github.com/physics-playground/PEEL). I brought PhysX and Jolt into one build so I could run the same tests on both engines.
+
 When Microsoft acquired Havok, I stayed with the team. I managed engineers across Europe, Japan and North America, and used what we learned from studios to help decide what Havok should build next.
 
 For years, Unity developers had to build their own Havok integrations. I helped bring [Havok Physics to Unity](https://unity.com/blog/engine-platform/havok-physics-now-supported-for-production) so teams could switch between Unity Physics and Havok Physics without rebuilding their scenes.
@@ -32,14 +34,15 @@ I got to work with Unity from the other side when I joined [Microsoft Mesh](http
 
 ## What I do now
 
-I’m a freelance software engineer in Portland, Oregon, where I build developer tools. I still love taking a bug that’s hard to reproduce and whittling it down to a small test anyone on the team can run.
+I’m a freelance software engineer in Portland, Oregon. Lately I’ve been using GitHub Copilot and other tools to help maintain **PROFIT Trader**, an application that lets people create custom indicators for stocks. The development environment still requires Visual Basic 6 (VB6) and Windows 7.
+
+I also build developer tools. I still love taking a bug that’s hard to reproduce and whittling it down to a small test anyone on the team can run.
 
 If you’re working on an engine integration, a developer tool or a particularly stubborn bug, [get in touch]({{< relref "/contact" >}}).
 
 ## Projects and talks
 
 * In [Python Launch Lab](https://joelvaneenwyk.github.io/py-launch-lab/report/), I compared 20 ways to launch a Windows app across two versions of [uv](https://docs.astral.sh/uv/) to find out when a console window appears.
-* I worked on making the [Physics Engine Evaluation Lab (PEEL)](https://github.com/physics-playground/PEEL) easier to build and run so you can compare physics engines using the same tests.
 * In [Unity and Havok Physics for DOTS-based projects](https://www.youtube.com/watch?v=TPIIT6SK9vA), Shawn McClelland and I explain how our teams worked together on the integration.
 
 ## Résumé
