@@ -48,10 +48,10 @@ pagination.pagerSize = 6
 [en.params.social]
 GitHub = "joelvaneenwyk"
 Linkedin = "joelvaneenwyk"
+MobyGames = { weight = 2.5, title = "MobyGames", url = "https://www.mobygames.com/person/231132/joel-van-eenwyk/", icon = { src = "svg/icons/mobygames.svg" } }
 Twitter = "joelvaneenwyk"
 Instagram = "jvaneenwyk"
 Email = "joel.vaneenwyk@gmail.com"
-MobyGames = false
 RSS = { url = "index.xml" }
 
 [en.menu]

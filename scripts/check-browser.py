@@ -37,6 +37,15 @@ def check_main_links(header):
         expect(links.nth(index)).to_have_accessible_name(name)
 
 
+def check_game_credits(page):
+    # The theme replaces the social icon placeholder with an SVG after load.
+    social = page.locator(".home-profile .links")
+    credits = social.get_by_role("link", name="MobyGames", exact=True)
+    expect(credits).to_have_attribute("href", "https://www.mobygames.com/person/231132/joel-van-eenwyk/")
+    expect(credits.locator("svg")).to_be_visible()
+    expect(social.locator('a[title="LinkedIn"] + a')).to_have_accessible_name("MobyGames")
+
+
 def check_site(browser, directory, base):
     print(f"Testing {directory} at {base}", flush=True)
     root = Path(directory).resolve(strict=True)
@@ -80,6 +89,7 @@ def check_site(browser, directory, base):
     page.on("request", lambda request: embeds.append(request.url)
             if urlsplit(request.url).hostname == "joelvaneenwyk.disqus.com" else None)
     page.goto(base)
+    check_game_credits(page)
     optional_scripts = 'script[src*="/lazysizes/"], script[src*="/clipboard/"], script[src*="/sharer/"]'
     expect(page.locator(optional_scripts)).to_have_count(0)
     header = page.get_by_role("navigation", name="Main", exact=True)
@@ -107,6 +117,7 @@ def check_site(browser, directory, base):
 
     page.set_viewport_size({"width": 360, "height": 800})
     page.goto(base)
+    check_game_credits(page)
     if page.evaluate("document.documentElement.scrollWidth > window.innerWidth"):
         raise AssertionError(f"Home overflows a 360px viewport at {base}")
 
