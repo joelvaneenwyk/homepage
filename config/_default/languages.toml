@@ -7,7 +7,7 @@ pagination.pagerSize = 12
 copyright = "This work is licensed under an MIT License."
 
 [en.params]
-description = "Joel Van Eenwyk is a software engineer in Portland, Oregon, focused on developer tools and real-time physics. Previously at Microsoft and Havok."
+description = "Joel Van Eenwyk is a freelance software engineer in Portland, Oregon. He builds developer tools and maintains legacy software, including PROFIT Trader."
 keywords = ["Joel Van Eenwyk", "developer tools", "real-time physics", "Havok"]
 
 [en.params.app]
@@ -36,7 +36,7 @@ enable = true
 gravatarEmail = ""
 avatarURL = "images/avatar.jpg"
 title = "Joel Van Eenwyk"
-subtitle = "I build developer tools in Portland, Oregon. At Havok and Microsoft, I helped studios add real-time physics to their games."
+subtitle = "I’m a freelance software engineer in Portland, Oregon. I build developer tools and maintain legacy software."
 typeit = false
 social = true
 disclaimer = ""
@@ -48,10 +48,10 @@ pagination.pagerSize = 6
 [en.params.social]
 GitHub = "joelvaneenwyk"
 Linkedin = "joelvaneenwyk"
+MobyGames = { weight = 2.5, title = "MobyGames", url = "https://www.mobygames.com/person/231132/joel-van-eenwyk/", icon = { src = "svg/icons/mobygames.svg" } }
 Twitter = "joelvaneenwyk"
 Instagram = "jvaneenwyk"
 Email = "joel.vaneenwyk@gmail.com"
-MobyGames = false
 RSS = { url = "index.xml" }
 
 [en.menu]
